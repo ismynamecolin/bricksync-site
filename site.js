@@ -3,9 +3,19 @@
   const menuBtn = document.getElementById('mobile-menu-btn');
   const navLinks = document.getElementById('site-nav');
   if (menuBtn && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
