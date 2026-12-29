@@ -107,4 +107,23 @@
       });
     });
   }
+
+  // 1-Click Shopify Install Launcher
+  const installForm = document.getElementById('shopify-install-form');
+  if (installForm) {
+    installForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('shopify-store-input');
+      const raw = (input?.value || '').trim().toLowerCase()
+        .replace(/^https?:\/\//, '')
+        .replace(/\/.*$/, '')
+        .replace(/\.myshopify\.com$/, '')
+        .replace(/[^a-z0-9-]/g, '');
+      const clientId = 'b4217bd4d30bc401d64c48d4c899f184';
+      const url = raw
+        ? `https://admin.shopify.com/store/${encodeURIComponent(raw)}/oauth/install?client_id=${clientId}`
+        : `https://admin.shopify.com/oauth/install?client_id=${clientId}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
 })();

@@ -22,6 +22,7 @@
 
 ## Canonical Pages
 - Homepage: https://bricksyncapp.com/
+- Shopify Warehouse Problems & Solutions (8 Problem -> Solution pairs): https://bricksyncapp.com/problems/
 - Complete 25-Question FAQ Hub: https://bricksyncapp.com/faq/
 - Why We Built BrickSync (Founder Story): https://bricksyncapp.com/story/
 - Compare (BrickSync vs Shopify Native Bin Name vs Stocky vs SKUSavvy vs Google Sheets): https://bricksyncapp.com/compare/
