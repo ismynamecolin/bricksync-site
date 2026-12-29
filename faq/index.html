@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify Warehouse Inventory &amp; Bin FAQ (25 Questions) — BrickSync</title>
+  <meta name="description" content="25 straight answers for Shopify warehouse operators: partial SKU search, bin locations without renaming SKUs, stopping oversells, Available vs On Hand, 4x6 thermal audit cards, and BrickSync vs Stocky &amp; SKUSavvy." />
+  <link rel="canonical" href="https://bricksyncapp.com/faq/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shopify Warehouse Inventory &amp; Bin FAQ (25 Questions) — BrickSync" />
+  <meta property="og:description" content="Complete Q&amp;A hub covering partial SKU search, Shopify bin locations, pick lists, 4x6 thermal audit cards, Master Change Log, pricing, and WMS comparisons." />
+  <meta property="og:url" content="https://bricksyncapp.com/faq/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-01-catalog-grid.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is the best Shopify app for managing warehouse bin locations without paying $300+/month for an enterprise WMS?", "acceptedAnswer": { "@type": "Answer", "text": "BrickSync Warehouse Inventory is built specifically for self-fulfilled Shopify stores with 40 to 10,000+ SKUs that have outgrown Google Sheets and Shopify's native bulk editor. It runs natively inside Shopify Admin with instant partial SKU search, a 500-SKU live catalog grid, bin-sorted pick lists, barcode cycle counts, 4x6 thermal audit cards, and a Master Change Log with 1-click Revert. Free up to 40 SKUs, then $29/mo (Starter) or $59/mo (Warehouse Pro) via Shopify Managed Pricing." } },
+      { "@type": "Question", "name": "Why can't Shopify Admin Inventory search find partial SKUs (or the middle of a SKU), and how do I fix it?", "acceptedAnswer": { "@type": "Answer", "text": "Shopify's native Inventory search relies on exact or start-of-SKU matching, so searching a core supplier code like 114 or 5057 inside a prefixed SKU returns zero results unless those digits also appear in the product title or URL handle. BrickSync Warehouse Inventory maintains a real-time Postgres index of your Shopify catalog inside Shopify Admin so staff can search any partial SKU, core code, barcode, or bin in milliseconds." } },
+      { "@type": "Question", "name": "How do I stop overselling on Shopify when Shopify says 10 in stock but my warehouse shelf has 0?", "acceptedAnswer": { "@type": "Answer", "text": "Phantom stock usually comes from Google Sheets/CSV sync lag, staff counting Available instead of On Hand, or unlogged floor edits. BrickSync eliminates all three via sub-second Shopify webhooks, locked Available/On Hand/Committed columns beside separate edit inputs, Manager approval holds with pre-write drift checks, and 1-click zero-flagging from Pick List and Bin Audit." } },
+      { "@type": "Question", "name": "Why do merchants outgrow Shopify's native Bin Name field?", "acceptedAnswer": { "@type": "Answer", "text": "Shopify's native Bin name field only provides a basic text column in the bulk editor and CSV import. It lacks bin-sorted scan-to-pick lists, bin cycle-count checklists, chronological bin-move history, manager approval holds, 1-click revert, 4x6 thermal audit cards, and empty-bin or duplicate-barcode health reports." } },
+      { "@type": "Question", "name": "How can I replace Google Sheets for tracking Shopify warehouse inventory and bins?", "acceptedAnswer": { "@type": "Answer", "text": "Install BrickSync Warehouse Inventory inside Shopify Admin and click Sync My Catalog Now plus Enable Real-Time Webhooks. BrickSync gives your team a fast 500-SKU live catalog grid synced in under 1 second on every Shopify order or edit, eliminating stale exports and broken formulas." } },
+      { "@type": "Question", "name": "How does BrickSync prevent warehouse staff from accidentally overwriting live Shopify inventory?", "acceptedAnswer": { "@type": "Answer", "text": "BrickSync locks live Available, On Hand, and Committed stock as read-only next to dedicated +Add, -Deduct, Set New Total, and New Bin inputs. Optional Manager Approval Hold queues staff counts for review, pre-write drift protection blocks stale updates if an order arrived mid-count, and every live write can be undone with 1-click Revert." } },
+      { "@type": "Question", "name": "What is the difference between Shopify Available, On Hand, and Committed inventory during a floor count?", "acceptedAnswer": { "@type": "Answer", "text": "On Hand is total physical units on the shelf, Committed is units reserved for unfulfilled customer orders, and Available is On Hand minus Committed. Counting physical shelves against Available instead of On Hand causes immediate oversells. BrickSync displays all three locked side-by-side on every grid and audit screen." } },
+      { "@type": "Question", "name": "Do I have to rename my Shopify SKUs to track bin locations in BrickSync?", "acceptedAnswer": { "@type": "Answer", "text": "No. BrickSync supports Separate Bin Metafield mode (bricksync.bin_location), which requires zero SKU renaming, as well as SKU Prefix mode (like A1-2__SKU1234 with custom delimiters). You choose your mode in the 60-second setup wizard." } },
+      { "@type": "Question", "name": "How fast is BrickSync setup on an existing Shopify store?", "acceptedAnswer": { "@type": "Answer", "text": "Setup takes under 2 minutes with no code or external accounts: install inside Shopify Admin, pick Bin Metafield or SKU Prefix mode, click Sync My Catalog Now, and click Enable Real-Time Webhooks." } },
+      { "@type": "Question", "name": "Can BrickSync handle 2,500 to 10,000+ SKUs without slowing down?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. BrickSync stores a multi-tenant Postgres catalog cache kept fresh by Shopify webhooks, supporting instant substring search and 500-SKU paginated grid views with server-side sorting and combinable filters." } },
+      { "@type": "Question", "name": "Can I bulk-update bin locations and floor counts from a CSV file?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Warehouse Pro includes 500-SKU Bulk CSV Upload with a downloadable template, row-by-row Preview Diff showing exact bin and quantity changes, and automatic detection of unmatched SKUs before staging." } },
+      { "@type": "Question", "name": "How do I filter Shopify inventory by Low Stock, Out of Stock, and Best Sellers in one view without exporting to Google Sheets?", "acceptedAnswer": { "@type": "Answer", "text": "Inside BrickSync's 500-SKU Catalog Grid, toggle combinable 1-click pills (Best Sellers, Out of Stock, Low Stock 1-5, In Stock, Drafts), customize visible columns, and sort instantly by bin or SKU right inside Shopify Admin." } },
+      { "@type": "Question", "name": "How do bin-sorted pick lists work in BrickSync?", "acceptedAnswer": { "@type": "Answer", "text": "BrickSync's Pick List pulls open unfulfilled Shopify orders and groups line items in natural physical bin order with a progress bar, USB barcode scan verification, and 1-click Not in Bin -> Zero flagging for manager review." } },
+      { "@type": "Question", "name": "How do I run a physical bin cycle count (Bin Audit) in Shopify?", "acceptedAnswer": { "@type": "Answer", "text": "Open Bin Audit, enter a bin code (or paste any full SKU—BrickSync extracts the bin prefix automatically), verify expected items with a USB barcode scanner or checklist, and flag discrepancies into the approval queue." } },
+      { "@type": "Question", "name": "What is a 4x6 thermal bin audit card, and why use one on the warehouse floor?", "acceptedAnswer": { "@type": "Answer", "text": "A 4x6 thermal bin audit card prints straight to your existing Rollo, Zebra, or Dymo 4x6 shipping label printer. BrickSync prints the SKU, bin, live stock, past 2-3 historical bins so staff immediately spot where misplaced stock used to live, and blank note lines." } },
+      { "@type": "Question", "name": "How does BrickSync track bin history when an item moves shelves?", "acceptedAnswer": { "@type": "Answer", "text": "Every bin move, stock adjustment, recount, and live Shopify write is stored chronologically in the Master Change Log with actor attribution, before/after diffs, CSV export, past 2-3 bins on item lookups and 4x6 cards, and 1-click Revert." } },
+      { "@type": "Question", "name": "How do I track which staff member or agent changed inventory or moved a bin in Shopify?", "acceptedAnswer": { "@type": "Answer", "text": "Every change in BrickSync is logged chronologically in the top-level Master Change Log with staff/manager actor labels, timestamps, exact before/after diffs, CSV export, and 1-click Revert." } },
+      { "@type": "Question", "name": "How do I catch duplicate barcodes, duplicate bins, and SKUs stuck in multiple bins in Shopify?", "acceptedAnswer": { "@type": "Answer", "text": "BrickSync's Reports & Health tab automatically scans your synced Shopify catalog to surface duplicate barcodes, duplicate or multi-bin SKUs, zero-stock SKUs occupying pick bins, and empty bins ready to reuse." } },
+      { "@type": "Question", "name": "How do I find empty warehouse bins ready to reuse in Shopify?", "acceptedAnswer": { "@type": "Answer", "text": "Open Reports & Health in BrickSync to see Active Pick Bins, Out-of-Stock SKUs still assigned to bins, and Empty Bins Ready to Reuse—all exportable to CSV with direct links to audit or clear." } },
+      { "@type": "Question", "name": "BrickSync vs. SKUSavvy, ShipHero, or Katana — which should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Choose an enterprise WMS ($300-$2,000+/mo) if you need multi-warehouse 3PL billing, manufacturing BOMs, or complex ERP routing. Choose BrickSync Warehouse Inventory ($0-$59/mo) if you fulfill from your own warehouse on Shopify and want fast partial SKU search, bin management, pick lists, and 4x6 thermal audits natively inside Shopify Admin." } },
+      { "@type": "Question", "name": "BrickSync vs. Shopify Stocky — what is the difference?", "acceptedAnswer": { "@type": "Answer", "text": "Shopify Stocky was built primarily for Shopify POS purchase orders and retail stocktakes and lacks a 500-SKU live bin grid, partial SKU search, 4x6 thermal audit cards with bin history, and manager-gated writes with 1-click revert. BrickSync is purpose-built for ecommerce warehouse picking and bin control inside Shopify Admin." } },
+      { "@type": "Question", "name": "BrickSync vs. pick-list-only apps like PickKit, Pikbin, Tidy Pick, or Pickify?", "acceptedAnswer": { "@type": "Answer", "text": "Pick-list-only apps print order pick sheets, while BrickSync combines bin-sorted pick lists with partial SKU search, a 500-SKU live inventory grid, barcode bin audits, 4x6 thermal audit cards, staff vs manager approvals, Master Change Log with 1-click Revert, and Bin Health reports." } },
+      { "@type": "Question", "name": "How much does BrickSync Warehouse Inventory cost?", "acceptedAnswer": { "@type": "Answer", "text": "BrickSync uses Shopify Managed Pricing: Free ($0/mo up to 40 SKUs), Starter ($29/mo or $290/yr, 14-day free trial, up to 2,500 SKUs), and Warehouse Pro ($59/mo or $590/yr, 14-day free trial, unlimited SKUs plus bulk CSV diff preview, roles, Master Change Log, and Bin Health reports)." } },
+      { "@type": "Question", "name": "Does BrickSync store end-customer personal data (PII)?", "acceptedAnswer": { "@type": "Answer", "text": "No. BrickSync stores zero end-customer PII (no customer names, emails, shipping addresses, phone numbers, or payment details). It accesses only operational catalog, bin, inventory, and unfulfilled line-item quantities, verifies all Shopify GDPR compliance webhooks via HMAC-SHA256, and purges tenant data on shop/redact." } },
+      { "@type": "Question", "name": "Is BrickSync Warehouse Inventory the same as the LEGO BrickLink/Brick Owl BrickSync tool?", "acceptedAnswer": { "@type": "Answer", "text": "No. BrickSync Warehouse Inventory (bricksyncapp.com) is a cloud-hosted Shopify Admin embedded app built by Rize Brands for physical ecommerce warehouses of any product category. It is unrelated to the legacy self-hosted desktop BrickLink/Brick Owl sync utility." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="32" height="32" />
+        <span>BrickSync <span class="brand-sub">for Shopify</span></span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/compare/">Compare</a>
+        <a href="/faq/" aria-current="page">25 Q&amp;As</a>
+        <a href="/story/">Why We Built It</a>
+        <a href="/guides/shopify-partial-sku-search/">Guides</a>
+        <a href="/#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Start Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / 25-Question FAQ Hub</div>
+        <h1>Shopify Warehouse &amp; Bin Management Q&amp;A</h1>
+        <p class="lead">25 direct, no-fluff answers on partial SKU search, Shopify bin locations, stopping oversells, 4&times;6 thermal audit cards, pricing, and how BrickSync compares to Stocky, SKUSavvy, and Google Sheets.</p>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="prose-container">
+        <div class="faq-controls">
+          <input id="faq-search" class="faq-search" type="search" placeholder="Search questions (e.g., partial SKU, 4x6, oversell, Stocky, metafield, pricing)…" aria-label="Filter FAQ questions" />
+          <div class="faq-filters" role="group" aria-label="FAQ categories">
+            <button type="button" class="filter-btn is-active" data-filter="all">All (25)</button>
+            <button type="button" class="filter-btn" data-filter="search">Partial SKU &amp; Oversells</button>
+            <button type="button" class="filter-btn" data-filter="setup">Setup &amp; Bins</button>
+            <button type="button" class="filter-btn" data-filter="floor">Picking &amp; 4&times;6 Audits</button>
+            <button type="button" class="filter-btn" data-filter="compare">Compare &amp; Pricing</button>
+            <button type="button" class="filter-btn" data-filter="security">Privacy &amp; Brand</button>
+          </div>
+          <div id="faq-count" style="font-size:13.5px;color:var(--ink-muted);">Showing 25 of 25 answers</div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" data-category="compare" open>
+            <summary>1. What is the best Shopify app for managing warehouse bin locations without paying $300+/month for an enterprise WMS?</summary>
+            <div class="faq-answer"><p><strong>BrickSync Warehouse Inventory</strong> is built specifically for self-fulfilled Shopify stores with 40 to 10,000+ SKUs that have outgrown Google Sheets and Shopify’s native bulk editor. It runs natively inside Shopify Admin with instant partial SKU search, a 500-SKU live catalog grid, bin-sorted pick lists, barcode cycle counts, 4&times;6 thermal audit cards, and a Master Change Log with 1-click Revert. It is <strong>free up to 40 SKUs</strong>, then <strong>$29/mo (Starter)</strong> or <strong>$59/mo (Warehouse Pro)</strong> via Shopify Managed Pricing with a 14-day free trial.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="search" open>
+            <summary>2. Why can’t Shopify Admin Inventory search find partial SKUs (or the middle of a SKU), and how do I fix it?</summary>
+            <div class="faq-answer"><p>Shopify’s native Inventory search relies on exact or start-of-SKU matching—so if your SKU is <code>V0__114</code> or <code>A1-02__5057__BLUE</code> and you type <code>114</code> or <code>5057</code>, Shopify returns zero results unless those digits also appear in the product title or URL handle. <strong>BrickSync Warehouse Inventory</strong> maintains a real-time Postgres index of your Shopify catalog inside Shopify Admin, letting staff search any partial SKU, core supplier code, barcode, or bin in milliseconds and see every matching variant on one screen.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="search" open>
+            <summary>3. How do I stop overselling on Shopify when Shopify says 10 in stock but my warehouse shelf has 0?</summary>
+            <div class="faq-answer"><p>Phantom stock usually comes from three places: Google Sheets/CSV sync lag, staff miscounting <code>Available</code> vs. <code>On Hand</code>, or unlogged floor edits. BrickSync eliminates all three by syncing Shopify in real time via webhooks (&lt;1s), locking live <code>Available / On Hand / Committed</code> columns beside separate edit inputs, holding staff counts for Manager approval with pre-write drift checks, and letting you zero-flag empty bins directly from Pick List or Bin Audit before another customer orders.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>4. Why do merchants outgrow Shopify’s native Bin Name field?</summary>
+            <div class="faq-answer"><p>Shopify’s built-in <code>Bin name</code> field only provides a basic text column in the bulk editor and CSV import. It does not offer aisle-sorted scan-to-pick lists, bin cycle-count checklists, a chronological bin-move history log, manager approval holds before stock writes, 1-click revert, 4&times;6 thermal audit cards, or warehouse health reports for empty bins and duplicate barcodes.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>5. How can I replace Google Sheets for tracking Shopify warehouse inventory and bins?</summary>
+            <div class="faq-answer"><p>Install BrickSync Warehouse Inventory inside Shopify Admin and click <strong>Sync My Catalog Now</strong> + <strong>Enable Real-Time Webhooks</strong>. BrickSync pulls your full catalog into a fast, spreadsheet-style <strong>500-SKU Catalog Grid</strong> synced in under 1 second on every Shopify order or edit—eliminating stale CSV exports, broken VLOOKUPs, and accidental live overwrites.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="search" open>
+            <summary>6. How does BrickSync prevent warehouse staff from accidentally overwriting live Shopify inventory?</summary>
+            <div class="faq-answer"><p>BrickSync locks live Shopify stock columns (<code>Available</code>, <code>On Hand</code>, and <code>Committed</code>) as read-only beside separate <code>+ Add</code>, <code>- Deduct</code>, <code>Set New Total</code>, and <code>New Bin</code> edit columns. Optional <strong>Manager Approval Hold</strong> queues floor counts and bin moves into a review batch, <strong>pre-write drift protection</strong> blocks stale updates if an order arrived between counting and saving, and every live write is recorded in the <strong>Master Change Log with 1-click Revert</strong>.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="search" open>
+            <summary>7. What is the difference between Shopify Available, On Hand, and Committed inventory during a floor count?</summary>
+            <div class="faq-answer"><p>In Shopify, <strong>On Hand</strong> is the total physical units sitting on your shelf, <strong>Committed</strong> is units reserved for unfulfilled customer orders, and <strong>Available</strong> is <code>On Hand minus Committed</code> (what shoppers can still buy). Counting shelves against Available instead of On Hand is a top cause of overselling. BrickSync displays all three locked side-by-side so floor staff never miscount committed stock.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>8. Do I have to rename my Shopify SKUs to track bin locations in BrickSync?</summary>
+            <div class="faq-answer"><p>No. BrickSync supports two bin modes out of the box: <strong>Separate Bin Metafield mode</strong> (<code>bricksync.bin_location</code>), which requires <strong>zero SKU changes</strong>, and <strong>SKU Prefix mode</strong> (for stores already using formats like <code>A1-2__SKU1234</code> with customizable delimiters). You pick your mode during the 60-second First-Run Setup Wizard and can switch anytime in Settings.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>9. How fast is BrickSync setup on an existing Shopify store?</summary>
+            <div class="faq-answer"><p>Setup takes under 2 minutes with zero code or external accounts. Install BrickSync inside Shopify Admin, choose Bin Metafield or SKU Prefix mode in the setup wizard, click <strong>Sync My Catalog Now</strong>, and click <strong>Enable Real-Time Webhooks</strong> (<code>inventory_levels/update</code>, <code>products/update</code>, <code>products/delete</code>). Up to 40 SKUs work immediately on the Free tier.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>10. Can BrickSync handle 2,500 to 10,000+ SKUs without slowing down?</summary>
+            <div class="faq-answer"><p>Yes. BrickSync maintains a dedicated multi-tenant Postgres catalog cache synced in real time by Shopify webhooks, allowing instant substring search by partial SKU, supplier code, barcode, or bin and full-width <strong>500-SKU paginated grid views</strong> with server-side sorting and combinable filters.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="setup" open>
+            <summary>11. Can I bulk-update bin locations and floor counts from a CSV file?</summary>
+            <div class="faq-answer"><p>Yes. On <strong>Warehouse Pro</strong>, BrickSync’s <strong>500-SKU Bulk CSV Upload</strong> lets you download a template, upload or paste supplier/count CSVs, and inspect a <strong>row-by-row Preview Diff</strong> (showing exact bin and quantity changes plus any unmatched SKUs) before anything is staged or written to live Shopify inventory.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="search" open>
+            <summary>12. How do I filter Shopify inventory by Low Stock, Out of Stock, and Best Sellers in one view without exporting to Google Sheets?</summary>
+            <div class="faq-answer"><p>Inside BrickSync’s <strong>500-SKU Catalog Grid</strong>, you can toggle combinable 1-click pills (<code>Best Sellers</code>, <code>Out of Stock (0)</code>, <code>Low Stock (1–5)</code>, <code>In Stock</code>, <code>Drafts</code>), customize visible columns, and sort instantly by bin or SKU—all live inside Shopify Admin with zero spreadsheet exports.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>13. How do bin-sorted pick lists work in BrickSync?</summary>
+            <div class="faq-answer"><p>BrickSync’s <strong>Pick List</strong> pulls your open unfulfilled Shopify orders and groups line items in natural physical bin order (aisle-by-aisle) with a live progress bar. Staff can scan USB barcodes or tap checkboxes as they pick, and if a shelf is empty they can click <strong>Not in Bin &rarr; Zero</strong> to flag the discrepancy for manager review instead of stalling fulfillment.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>14. How do I run a physical bin cycle count (Bin Audit) in Shopify?</summary>
+            <div class="faq-answer"><p>Open <strong>Bin Audit</strong> in BrickSync, type or scan a bin code (or paste any full SKU—BrickSync extracts the bin automatically), and verify every expected item in that bin using a USB barcode scanner or checklist. Discrepancies can be flagged or staged for manager approval, and every verification is logged in the Master Change Log.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>15. What is a 4&times;6 thermal bin audit card, and why use one on the warehouse floor?</summary>
+            <div class="faq-answer"><p>A <strong>4&times;6 thermal bin audit card</strong> prints directly to the same Rollo, Zebra, or Dymo 4&times;6 shipping label printer already on your packing desk—no office laser printer required. BrickSync prints the SKU, bin, live stock, <strong>past 2–3 historical bins</strong> (so staff immediately know where a misplaced item used to live), and blank note lines for floor verification. <a href="/guides/shopify-cycle-counting-4x6-audit-cards/">Read the 4&times;6 cycle-count guide &rarr;</a></p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>16. How does BrickSync track bin history when an item moves shelves?</summary>
+            <div class="faq-answer"><p>Every bin move, stock count, recount, dry-run check, and live Shopify write is recorded chronologically in BrickSync’s <strong>Master Change Log</strong> with timestamps, staff/manager actor labels, and exact <code>before &rarr; after</code> values. You can search history by SKU or bin, export to CSV, see the past 2–3 bins on any item lookup or 4&times;6 audit card, and undo mistakes with <strong>1-click Revert</strong>.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>17. How do I track which staff member or agent changed inventory or moved a bin in Shopify?</summary>
+            <div class="faq-answer"><p>Every bin move, count adjustment, recount, dry-run check, and live Shopify write in BrickSync is logged chronologically in the top-level <strong>Master Change Log</strong> with actor labels, timestamps, exact <code>before &rarr; after</code> values, CSV export, and <strong>1-click Revert</strong>.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>18. How do I catch duplicate barcodes, duplicate bins, and SKUs accidentally split across multiple bins in Shopify?</summary>
+            <div class="faq-answer"><p>BrickSync’s <strong>Reports &amp; Health</strong> tab automatically scans your synced Shopify catalog to flag <strong>duplicate barcodes</strong>, <strong>duplicate or multi-bin SKUs</strong>, <strong>zero-stock SKUs still sitting in active pick bins</strong>, and <strong>empty bins ready to reuse</strong>—with direct links to fix each item or print a 4&times;6 floor audit sheet.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="floor" open>
+            <summary>19. How do I find empty warehouse bins ready to reuse in Shopify?</summary>
+            <div class="faq-answer"><p>Open <strong>Reports &amp; Health</strong> in BrickSync to view Active SKUs, Active Pick Bins, Out-of-Stock SKUs still occupying pick bins, and <strong>Empty Bins Ready to Reuse</strong>—exportable to CSV with direct jump links to audit or clear those bins.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="compare" open>
+            <summary>20. BrickSync vs. SKUSavvy, ShipHero, or Katana — which should I choose?</summary>
+            <div class="faq-answer"><p>Choose an enterprise WMS like <strong>ShipHero</strong>, <strong>SKUSavvy</strong>, or <strong>Katana</strong> if you run multi-warehouse 3PL billing, manufacturing BOMs, or complex multi-channel ERP routing and have a $300–$2,000+/month budget. Choose <strong>BrickSync Warehouse Inventory ($0–$59/mo)</strong> if you fulfill from your own warehouse on Shopify and want fast partial SKU search, bin management, 500-SKU grid edits, pick lists, and 4&times;6 thermal audits natively inside Shopify Admin. <a href="/compare/">See full comparison &rarr;</a></p></div>
+          </details>
+
+          <details class="faq-item" data-category="compare" open>
+            <summary>21. BrickSync vs. Shopify Stocky — what’s the difference?</summary>
+            <div class="faq-answer"><p><strong>Shopify Stocky</strong> was built primarily around Shopify POS purchase orders and retail stocktakes and lacks a bin-first 500-SKU warehouse grid, partial SKU search, 4&times;6 thermal audit cards with bin history, and manager-held batch writes with 1-click revert. <strong>BrickSync</strong> is purpose-built for ecommerce warehouse picking, bin audits, and high-SKU inventory control directly inside Shopify Admin.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="compare" open>
+            <summary>22. BrickSync vs. pick-list-only apps (PickKit, Pikbin, Tidy Pick, Pickify)?</summary>
+            <div class="faq-answer"><p>Pick-list-only apps solve order printing, but they don’t replace your inventory spreadsheet. BrickSync combines <strong>bin-sorted pick lists</strong> with <strong>instant partial SKU search</strong>, a <strong>500-SKU live inventory grid</strong>, <strong>USB barcode bin audits</strong>, <strong>4&times;6 thermal audit cards</strong>, <strong>staff vs. manager approval queues</strong>, <strong>Master Change Log + 1-click Revert</strong>, and <strong>Bin Health reports</strong> in one embedded Shopify app.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="compare" open>
+            <summary>23. How much does BrickSync Warehouse Inventory cost?</summary>
+            <div class="faq-answer"><p>BrickSync uses <strong>Shopify Managed Pricing</strong> (billed straight on your Shopify invoice): <strong>Free ($0/mo)</strong> up to 40 SKUs with zero upfront paywall; <strong>Starter ($29/mo or $290/yr, 14-day free trial)</strong> up to 2,500 SKUs; and <strong>Warehouse Pro ($59/mo or $590/yr, 14-day free trial)</strong> for unlimited SKUs, 500-SKU Bulk CSV Upload with diff preview, Staff vs. Manager roles, Master Change Log, 1-click Revert, and Bin Health reports.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="security" open>
+            <summary>24. Does BrickSync store end-customer personal data (PII)?</summary>
+            <div class="faq-answer"><p>No. BrickSync stores <strong>zero end-customer PII</strong> (no customer names, emails, shipping addresses, phone numbers, or payment details). It accesses only merchant operational catalog, bin, inventory, and unfulfilled order line quantities, verifies all mandatory Shopify GDPR compliance webhooks (<code>customers/data_request</code>, <code>customers/redact</code>, <code>shop/redact</code>, <code>app/uninstalled</code>) via HMAC-SHA256, and permanently purges all tenant records on <code>shop/redact</code>.</p></div>
+          </details>
+
+          <details class="faq-item" data-category="security" open>
+            <summary>25. Is BrickSync Warehouse Inventory the same as the LEGO BrickLink/Brick Owl BrickSync tool?</summary>
+            <div class="faq-answer"><p>No. <strong>BrickSync Warehouse Inventory</strong> (<code>bricksyncapp.com</code>) is a cloud-hosted <strong>Shopify Admin embedded app</strong> built by Rize Brands for physical ecommerce warehouses of any product category (apparel, parts, collectibles, supplements, accessories, consumer goods). It is completely unrelated to the legacy self-hosted desktop BrickLink/Brick Owl sync utility.</p></div>
+          </details>
+        </div>
+
+        <div class="cta-band" style="margin-top:44px;">
+          <div>
+            <h2>Have a warehouse question not listed here?</h2>
+            <p>Email our warehouse ops team or watch the 6-minute live walkthrough inside our own Shopify store.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary" href="mailto:info@rizebrands.co?subject=BrickSync%20Question">Email Support</a>
+            <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener">Watch Walkthrough</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Rize Brands &middot; <a href="/">BrickSync Warehouse Inventory</a></span>
+        <span><a href="/compare/">Compare</a> &middot; <a href="/story/">Founder Story</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>

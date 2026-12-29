@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Cycle Count Shopify Warehouse Bins with 4x6 Thermal Audit Cards</title>
+  <meta name="description" content="Step-by-step SOP for running fast physical bin cycle counts in Shopify using your existing 4x6 Rollo or Zebra thermal label printer, USB barcode scanner, and past bin history—without overselling." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-cycle-counting-4x6-audit-cards/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Cycle Count Shopify Warehouse Bins with 4x6 Thermal Audit Cards" />
+  <meta property="og:description" content="Print 4x6 floor audit sheets showing live stock and past 2-3 historical bins straight to your shipping label printer." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-cycle-counting-4x6-audit-cards/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-03-bin-audit.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Cycle Count Shopify Warehouse Bins with 4x6 Thermal Audit Cards",
+    "description": "Audit physical Shopify warehouse bins in 3 minutes per bin using a 4x6 thermal label printer, USB barcode verification, and manager-approved stock writes.",
+    "step": [
+      { "@type": "HowToStep", "name": "Look up the physical bin (not product title)", "text": "Open Bin Audit in BrickSync inside Shopify Admin and enter the bin code (such as ZZ9) or paste any SKU to load every variant expected in that bin." },
+      { "@type": "HowToStep", "name": "Print a 4x6 thermal audit card on your shipping label printer", "text": "Click Print 4x6 Audit to send a 4x6 floor card to your Rollo, Zebra, or Dymo printer showing expected SKUs, live On Hand vs Available stock, past 2-3 historical bins, and blank note lines." },
+      { "@type": "HowToStep", "name": "Verify items by USB barcode scan or checklist", "text": "Scan each item in the bin to confirm presence and count against On Hand (never Available). Check past 2-3 bins on the card if an item is missing." },
+      { "@type": "HowToStep", "name": "Stage discrepancies into Manager Approval Hold", "text": "Queue any count change, bin move, or zero-stock flag for manager approval so pre-write drift protection prevents overwriting orders that arrived mid-count." }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="32" height="32" />
+        <span>BrickSync <span class="brand-sub">for Shopify</span></span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/compare/">Compare</a>
+        <a href="/faq/">25 Q&amp;As</a>
+        <a href="/story/">Why We Built It</a>
+        <a href="/guides/shopify-partial-sku-search/" aria-current="page">Guides</a>
+        <a href="/#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Start Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / Guides / 4&times;6 Thermal Bin Cycle Counting</div>
+        <h1>How to Cycle Count Shopify Warehouse Bins with 4&times;6 Thermal Audit Cards</h1>
+        <p class="lead">Stop shutting down your warehouse for once-a-year wall-to-wall counts. Audit 5–10 physical bins a day using the 4&times;6 thermal shipping printer already sitting on your packing desk.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Why this works:</strong> Counting by physical bin (instead of alphabetically by product name) takes 3 minutes per shelf. Printing a <strong>4&times;6 thermal audit card</strong> that shows each SKU’s <strong>past 2–3 historical bins</strong> solves the #1 floor mystery immediately—because half the time a “missing” SKU is sitting in its old bin.
+        </div>
+
+        <h2>Step 1: Audit by physical bin, never alphabetically</h2>
+        <p>Open <strong>Bin Audit</strong> inside BrickSync in Shopify Admin and enter a bin code (for example, <code>ZZ9</code> or <code>A1-02</code>)—or paste any full SKU and BrickSync extracts the bin prefix automatically. You immediately see every SKU expected on that shelf alongside its live <code>On Hand</code>, <code>Committed</code>, and <code>Available</code> counts.</p>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-03-bin-audit.png" alt="BrickSync Bin Audit checklist with verification progress bar and barcode scanning" width="1600" height="900" />
+          <figcaption>BrickSync’s Bin Audit screen shows expected SKUs per bin, barcode scan verification, and 1-click Quick Flag actions.</figcaption>
+        </figure>
+
+        <h2>Step 2: Print a 4&times;6 thermal audit card on your Rollo or Zebra printer</h2>
+        <p>Click <strong>Print 4&times;6 Audit</strong>. Instead of walking to an office laser printer for 8.5&times;11 paper sheets, BrickSync formats a crisp 4&times;6 thermal card ready for any standard shipping label printer. Every card includes:</p>
+        <ul>
+          <li>Current bin code, SKU, product title, and live stock</li>
+          <li><strong>Past 2–3 historical bins</strong> pulled from BrickSync’s Master Change Log</li>
+          <li>2 blank physical note lines for floor staff to jot down findings and tape to a recount tote</li>
+        </ul>
+
+        <h2>Step 3: Count against On Hand—never Available</h2>
+        <div class="notice-box">
+          <strong>Oversell Warning:</strong> Always verify physical shelf units against Shopify’s <strong>On Hand</strong> quantity (not <strong>Available</strong>). If 3 units are Committed to unfulfilled orders and 5 units sit on the shelf, On Hand is 5 and Available is 2. Typing 5 into Available creates 3 phantom units and guarantees an oversell.
+        </div>
+
+        <h2>Step 4: Queue edits into Manager Approval Hold</h2>
+        <p>Instead of letting rushed floor staff overwrite live Shopify stock directly, turn on <strong>Hold Sync Updates for Batch Approval</strong> in Settings. Staff stage count adjustments, bin moves, or zero-stock flags; managers approve the batch after BrickSync’s <strong>pre-write drift check</strong> verifies no new order changed the SKU mid-count—and every approved write gets an immutable receipt in the <strong>Master Change Log</strong> with <strong>1-click Revert</strong>.</p>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-05-reports-health.png" alt="BrickSync Reports and Health showing zero-stock bins and empty bins ready to reuse" width="1600" height="900" />
+          <figcaption>Finish your weekly audit in Reports &amp; Health to reclaim empty bins and clean up duplicate barcodes.</figcaption>
+        </figure>
+
+        <p>Next guide: <a href="/guides/shopify-partial-sku-search/">Why Shopify Admin Inventory Search Can’t Find Partial SKUs &rarr;</a> &middot; <a href="/compare/">Compare BrickSync vs. Stocky &amp; SKUSavvy &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Rize Brands &middot; <a href="/">BrickSync Warehouse Inventory</a></span>
+        <span><a href="/compare/">Compare</a> &middot; <a href="/faq/">25 Q&amp;As</a> &middot; <a href="/story/">Founder Story</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script src="/site.js"></script>
+</body>
+</html>

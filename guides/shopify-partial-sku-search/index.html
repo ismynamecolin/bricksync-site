@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Shopify Admin Inventory Search Can’t Find Partial SKUs (and How to Fix It)</title>
+  <meta name="description" content="Shopify Admin Inventory search only matches exact or start-of-SKU prefixes, returning zero results when you search the middle of a SKU. Learn why it happens and how to get instant partial SKU search inside Shopify." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-partial-sku-search/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Shopify Admin Inventory Search Can’t Find Partial SKUs (and How to Fix It)" />
+  <meta property="og:description" content="Search by core SKU or supplier code (like 5057 or 114) inside Shopify Admin without typing bin prefixes or exporting CSVs." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-partial-sku-search/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-01-catalog-grid.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Why Shopify Admin Inventory Search Can't Find Partial SKUs (and How to Fix It)",
+        "author": { "@type": "Person", "name": "Colin Stuckert" },
+        "publisher": { "@type": "Organization", "name": "Rize Brands", "url": "https://bricksyncapp.com/" },
+        "datePublished": "2026-12-29",
+        "dateModified": "2026-12-29",
+        "mainEntityOfPage": "https://bricksyncapp.com/guides/shopify-partial-sku-search/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why doesn't Shopify Admin Inventory search return results for a partial SKU?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's native Inventory search uses exact or start-of-string prefix matching rather than substring matching. If your SKU is A1-02__5057__BLUE and you search 5057, Shopify returns zero results unless 5057 also appears in the product title or URL handle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I search by the middle of a SKU and edit stock right inside Shopify Admin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use an embedded Shopify app backed by a real-time webhook-synced catalog index like BrickSync Warehouse Inventory. Typing any partial SKU, supplier code, barcode, or bin immediately lists every matching variant, bin, and live stock count with inline edit, 4x6 audit card print, and bin history actions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="32" height="32" />
+        <span>BrickSync <span class="brand-sub">for Shopify</span></span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/compare/">Compare</a>
+        <a href="/faq/">25 Q&amp;As</a>
+        <a href="/story/">Why We Built It</a>
+        <a href="/guides/shopify-partial-sku-search/" aria-current="page">Guides</a>
+        <a href="/#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Start Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / Guides / Shopify Partial SKU Search</div>
+        <h1>Why Shopify Admin Inventory Search Can’t Find Partial SKUs (and How to Fix It)</h1>
+        <p class="lead">If your store has 500 to 10,000+ SKUs with prefixes, color codes, or supplier numbers, typing the middle of a SKU into Shopify’s Inventory screen returns nothing. Here is why—and the fastest fix.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Shopify’s native <strong>Products &rarr; Inventory</strong> search matches exact SKUs or the beginning of a SKU—not substrings in the middle. Searching <code>5057</code> will not find <code>A1-02__5057__BLUE</code> unless <code>5057</code> also appears in the product title or URL handle. To get instant substring SKU search + inline inventory editing inside Shopify Admin, use a webhook-indexed embedded app like <strong>BrickSync Warehouse Inventory</strong> (free up to 40 SKUs).
+        </div>
+
+        <h2>Why Shopify’s Inventory search misses partial SKUs</h2>
+        <p>Warehouse merchants hit the exact same wall across thousands of Shopify Community and <code>r/shopify</code> threads:</p>
+        <ul>
+          <li><strong>Prefix / exact-match indexing:</strong> Database lookups that match the start of a SKU (<code>LIKE 'SKU%'</code>) are far cheaper for Shopify to run at global scale than substring lookups (<code>LIKE '%5057%'</code>).</li>
+          <li><strong>Title-fallback confusion:</strong> Sometimes a partial search works on Product A and fails on Product B—not because SKU search worked, but because Product A happened to have those digits in its product title or URL slug.</li>
+          <li><strong>Real-world warehouse friction:</strong> Floor staff rarely know a 14-character prefixed SKU like <code>V0__114__BLK</code>. They hold a box labeled <code>114</code> and need to see every matching variant, bin, and on-hand count in 2 seconds.</li>
+        </ul>
+
+        <h2>3 ways to solve partial SKU search in Shopify</h2>
+        <h3>Option 1: Put core SKU digits inside Product Titles or Tags (Free, small catalogs)</h3>
+        <p>If you have fewer than 100 SKUs, appending supplier/core codes to product tags or titles makes Shopify’s full-text search pick them up. For 1,000+ variants, maintaining duplicated SKU strings in titles is error-prone and pollutes customer-facing product names.</p>
+
+        <h3>Option 2: Export CSVs or use a reporting tool (Read-only, slow)</h3>
+        <p>Tools like Matrixify or Report Toaster let you filter by partial SKUs, which helps for occasional audits—but they force staff out of a live workflow whenever they need to update a shelf count, move a bin, or print a label.</p>
+
+        <h3>Option 3: Real-time webhook-indexed search inside Shopify Admin (Fastest for daily ops)</h3>
+        <p><strong>BrickSync Warehouse Inventory</strong> maintains a dedicated Postgres catalog cache synced in under 1 second via Shopify webhooks (<code>inventory_levels/update</code>, <code>products/update</code>, <code>products/delete</code>). Inside Shopify Admin, your team can:</p>
+        <ol>
+          <li>Type any partial SKU, supplier code (e.g., <code>114</code> or <code>5057</code>), barcode, or bin code (e.g., <code>ZZ9</code>).</li>
+          <li>See <strong>every matching variant</strong>, core SKU, physical bin, and locked <code>Available / On Hand / Committed</code> counts on one screen.</li>
+          <li>Take action in one click: stage a count or bin move (with Manager Approval Hold &amp; 1-click Revert), view past bin history, print a <strong>4&times;6 thermal audit card</strong> or barcode label, or jump straight to the Shopify product page.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-01-catalog-grid.png" alt="BrickSync Catalog Grid partial SKU search and 1-click stock filters" width="1600" height="900" />
+          <figcaption>Instant partial-SKU filtering and 1-click Low Stock / Out of Stock / Best Sellers toggles inside Shopify Admin.</figcaption>
+        </figure>
+
+        <p>Also read: <a href="/guides/shopify-cycle-counting-4x6-audit-cards/">How to Cycle Count Shopify Warehouse Bins with 4&times;6 Thermal Audit Cards &rarr;</a> &middot; <a href="/faq/">All 25 Shopify Warehouse Q&amp;As &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 Rize Brands &middot; <a href="/">BrickSync Warehouse Inventory</a></span>
+        <span><a href="/compare/">Compare</a> &middot; <a href="/faq/">25 Q&amp;As</a> &middot; <a href="/story/">Founder Story</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script src="/site.js"></script>
+</body>
+</html>
