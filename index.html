@@ -92,19 +92,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync Warehouse Inventory icon" width="32" height="32" />
-        <span>BrickSync <span class="brand-sub">for Shopify</span></span>
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
       </a>
       <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/problems/">Problems</a>
-        <a href="/#features">Features</a>
         <a href="/compare/">Compare</a>
-        <a href="/faq/">25 Q&amp;As</a>
-        <a href="/story/">Story</a>
         <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
         <a class="btn btn-primary" href="/#get-started">Install Free</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       </div>
@@ -115,69 +114,68 @@
     <section class="hero">
       <div class="container">
         <div class="hero-copy">
-          <p class="hero-kicker">Native Shopify Admin Warehouse App</p>
-          <h1>Find any partial SKU in 1 second. Ditch Google Sheets.</h1>
+          <p class="hero-kicker">Shopify Admin Warehouse App</p>
+          <h1>Run your Shopify warehouse without Google Sheets.</h1>
           <p class="hero-lead">
-            Live 500-SKU bin grid, bin-sorted pick lists, 4&times;6 thermal audit cards, and a Master Change Log with 1-click Revert—all inside Shopify Admin.
+            Instant partial-SKU search, a 500-SKU live bin grid, bin-sorted pick lists, 4&times;6 audit cards, and 1-click Revert—all inside Shopify Admin.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" href="/#get-started">Install Free on Shopify</a>
-            <a class="btn btn-secondary btn-lg" href="/problems/">See Problems &amp; Solutions</a>
+            <a class="btn btn-secondary btn-lg" href="/problems/">Problems &amp; Solutions</a>
           </div>
-          <p class="hero-subnote">Free up to 40 SKUs &middot; Zero SKU renaming &middot; Real-time webhooks &middot; Zero customer PII</p>
+          <p class="hero-subnote">Free up to 40 SKUs &middot; Zero SKU renaming &middot; Real-time webhooks</p>
         </div>
 
         <div class="showcase" id="features">
           <div class="showcase-tabs" role="tablist" aria-label="BrickSync screens">
             <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true"
               data-src="/assets/bricksync-01-catalog-grid.png"
-              data-alt="BrickSync 500-SKU native Shopify Catalog Grid with locked live stock and inline edit columns"
-              data-title="500-SKU Live Catalog Grid"
-              data-desc="Locked Available, On Hand &amp; Committed stock beside +Add, -Deduct, Set Total &amp; New Bin edit columns.">
-              1. Catalog Grid
+              data-alt="BrickSync 500-SKU native Shopify Catalog Grid"
+              data-title="Catalog Grid"
+              data-desc="500 SKUs per page with locked live stock beside +Add, -Deduct, Set Total &amp; New Bin.">
+              Catalog Grid
             </button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false"
               data-src="/assets/bricksync-02-change-log.png"
-              data-alt="BrickSync Master Change Log showing before and after bin and inventory diffs with 1-click Revert"
-              data-title="Master Change Log &amp; 1-Click Revert"
-              data-desc="Every bin move, count update, and live Shopify write logged with actor, diff, CSV export &amp; 1-click Revert.">
-              2. Change Log
+              data-alt="BrickSync Master Change Log with 1-click Revert"
+              data-title="Change Log"
+              data-desc="Every bin move, recount, and live Shopify write logged with actor, diff &amp; 1-click Revert.">
+              Change Log
             </button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false"
               data-src="/assets/bricksync-03-bin-audit.png"
-              data-alt="BrickSync Physical Bin Audit checklist with USB barcode scan verification"
-              data-title="Bin Audit &amp; 4×6 Thermal Cards"
-              data-desc="Load any bin, scan-verify items with a USB scanner, and print 4×6 floor cards showing past 2–3 bins.">
-              3. Bin Audit
+              data-alt="BrickSync Physical Bin Audit checklist"
+              data-title="Bin Audit"
+              data-desc="Cycle-count any bin with USB barcode scanning and 4×6 thermal cards showing past 2–3 bins.">
+              Bin Audit
             </button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false"
               data-src="/assets/bricksync-04-pick-list.png"
-              data-alt="BrickSync bin-sorted Open Order Pick List with scan-to-pick progress"
-              data-title="Bin-Sorted Pick Lists"
-              data-desc="Open unfulfilled orders grouped aisle-by-aisle with barcode scan check-off and 1-click Not in Bin → Zero.">
-              4. Pick List
+              data-alt="BrickSync bin-sorted Open Order Pick List"
+              data-title="Pick List"
+              data-desc="Unfulfilled orders sorted naturally by bin with scan-to-pick and 1-click Not in Bin → Zero.">
+              Pick List
             </button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false"
               data-src="/assets/bricksync-05-reports-health.png"
-              data-alt="BrickSync Reports and Health showing active bins, zero-stock pick bins, and duplicate barcodes"
-              data-title="Reports &amp; Bin Health"
-              data-desc="Spots zero-stock pick bins, empty bins ready to reuse, duplicate barcodes &amp; negative stock in 1 click.">
-              5. Reports &amp; Health
+              data-alt="BrickSync Reports and Bin Health"
+              data-title="Bin Health"
+              data-desc="Catches zero-stock pick bins, empty bins ready to reuse, and duplicate barcodes automatically.">
+              Bin Health
             </button>
           </div>
 
           <div class="showcase-frame">
-            <img id="showcase-img" class="zoomable" src="/assets/bricksync-01-catalog-grid.png" alt="BrickSync 500-SKU native Shopify Catalog Grid with locked live stock and inline edit columns" width="1600" height="900" />
+            <img id="showcase-img" class="zoomable" title="Click to enlarge" src="/assets/bricksync-01-catalog-grid.png" alt="BrickSync 500-SKU native Shopify Catalog Grid" width="1600" height="900" />
             <div class="showcase-caption">
-              <div><strong id="showcase-title">500-SKU Live Catalog Grid</strong> — <span id="showcase-desc">Locked Available, On Hand &amp; Committed stock beside +Add, -Deduct, Set Total &amp; New Bin edit columns.</span></div>
-              <span class="mono" style="font-size:12px;white-space:nowrap;">Click image to zoom</span>
+              <strong id="showcase-title">Catalog Grid</strong> — <span id="showcase-desc">500 SKUs per page with locked live stock beside +Add, -Deduct, Set Total &amp; New Bin.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:12px;padding-bottom:44px;">
+    <section class="section" style="padding-top:8px;padding-bottom:44px;">
       <div class="container">
         <div class="proof-strip">
           <div class="proof-item">
@@ -186,15 +184,15 @@
           </div>
           <div class="proof-item">
             <div class="proof-val">500 SKUs</div>
-            <div class="proof-label">Per page in Catalog Grid &amp; Bulk CSV</div>
+            <div class="proof-label">Per grid page &amp; CSV diff</div>
           </div>
           <div class="proof-item">
             <div class="proof-val">0 PII</div>
-            <div class="proof-label">Inventory &amp; bins only—no customer data</div>
+            <div class="proof-label">Zero customer data stored</div>
           </div>
           <div class="proof-item">
-            <div class="proof-val">$0 to start</div>
-            <div class="proof-label">Free up to 40 SKUs—no paywall</div>
+            <div class="proof-val">$0</div>
+            <div class="proof-label">Free up to 40 SKUs</div>
           </div>
         </div>
       </div>
@@ -204,38 +202,37 @@
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">Problems &amp; Solutions</p>
-          <h2>The 3 biggest Shopify warehouse headaches—fixed</h2>
-          <p>Shopify sells great, but breaks down once you manage hundreds of bins and SKUs.</p>
+          <h2>Built for the 3 daily Shopify warehouse headaches</h2>
+          <p>Shopify sells great, but breaks down once you manage shelves and hundreds of SKUs.</p>
         </div>
 
         <div class="grid-3">
           <article class="card ps-mini-pair">
             <h3>Partial SKU Search</h3>
-            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Shopify search returns 0 results unless you type the exact SKU from character one.</div>
-            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Type any partial code like <code>1620</code> or barcode to see every matching bin &amp; count in &lt;1s.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Shopify search fails unless you type the exact SKU from character one.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Type any partial code like <code>1620</code> or barcode to find every bin in &lt;1s.</div>
           </article>
           <article class="card ps-mini-pair">
             <h3>Oversells &amp; Stale Sheets</h3>
-            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Google Sheets lags and breaks—Shopify says 6 in stock while the shelf has 0.</div>
-            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Live webhooks, locked stock columns, and pre-write drift checks stop overselling cold.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Google Sheets drifts—Shopify says 6 in stock while the shelf has 0.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Live webhooks, locked stock columns &amp; pre-write drift checks stop oversells.</div>
           </article>
           <article class="card ps-mini-pair">
             <h3>Lost Bins &amp; Staff Typos</h3>
-            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Items move shelves with no trail, and one typo overwrites live inventory.</div>
-            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Manager Approval Hold, 4&times;6 cards with past 2–3 bins, and Master Change Log + 1-click Revert.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label prob">Problem</span> Items move bins with no trail, and one typo overwrites live stock.</div>
+            <div class="ps-mini-row"><span class="ps-mini-label sol">Solution</span> Approval Hold, 4&times;6 cards with past 2–3 bins, and Change Log + 1-click Revert.</div>
           </article>
         </div>
 
-        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+        <div style="margin-top:24px;">
           <a class="btn btn-primary" href="/problems/">See All 8 Problems &amp; Solutions &rarr;</a>
-          <a class="btn btn-secondary" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch 6-Min Warehouse Walkthrough</a>
         </div>
 
-        <div class="operator-quote" style="margin-top:32px;">
+        <div class="operator-quote" style="margin-top:36px;">
           <blockquote>
-            “We built BrickSync because Shopify search couldn’t find partial SKUs, Google Sheets kept drifting, and we were overselling empty bins. Now we pull up any partial code or bin in 1 second inside Shopify Admin.”
+            “Shopify couldn’t search partial SKUs, Google Sheets kept drifting, and we were overselling empty bins. Now we pull up any code or bin in 1 second inside Shopify Admin.”
           </blockquote>
-          <footer><strong>Colin Stuckert</strong> &middot; Founder, Rize Brands &amp; Brick Bros &middot; <a href="/story/">Read the founder story &rarr;</a></footer>
+          <footer><strong>Colin Stuckert</strong> &middot; Founder, Rize Brands &amp; Brick Bros &middot; <a href="/story/">Read the story &rarr;</a></footer>
         </div>
       </div>
     </section>
@@ -244,25 +241,24 @@
       <div class="container">
         <div class="section-header centered">
           <p class="section-eyebrow">60-Second Setup</p>
-          <h2>Works with your existing SKUs</h2>
-          <p>No re-labeling, no external logins, no Google Sheets.</p>
+          <h2>No re-labeling. No external logins.</h2>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <span class="step-num">STEP 1</span>
-            <h3>Choose Bin Mode</h3>
-            <p>Use the built-in <code>bricksync.bin_location</code> metafield (zero SKU edits) or your existing <code>BIN__SKU</code> prefixes.</p>
+            <span class="step-num">01</span>
+            <h3>Pick your bin mode</h3>
+            <p>Use the built-in <code>bricksync.bin_location</code> metafield (zero SKU changes) or your existing <code>BIN__SKU</code> prefixes.</p>
           </div>
           <div class="card">
-            <span class="step-num">STEP 2</span>
-            <h3>Sync &amp; Turn On Webhooks</h3>
-            <p>Click <strong>Sync My Catalog Now</strong> and <strong>Enable Real-Time Webhooks</strong> for instant &lt;1s stock updates.</p>
+            <span class="step-num">02</span>
+            <h3>Sync &amp; turn on webhooks</h3>
+            <p>Pull your catalog into Postgres and enable real-time webhooks for instant &lt;1s stock updates.</p>
           </div>
           <div class="card">
-            <span class="step-num">STEP 3</span>
-            <h3>Pick, Audit &amp; Track Every Change</h3>
-            <p>Run bin-sorted pick lists, print 4&times;6 audit cards, and review every update in the Master Change Log.</p>
+            <span class="step-num">03</span>
+            <h3>Pick, audit &amp; revert safely</h3>
+            <p>Work bin-sorted pick lists, print 4&times;6 audit cards, and undo any live write in 1 click.</p>
           </div>
         </div>
       </div>
@@ -271,85 +267,64 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-eyebrow">Side-by-Side Comparison</p>
+          <p class="section-eyebrow">Comparison</p>
           <h2>Between spreadsheets and $500/mo WMS tools</h2>
-          <p>Compare BrickSync against Shopify’s native Bin field, pick-list apps, and enterprise WMS suites. <a href="/compare/">Full breakdown &rarr;</a></p>
+          <p>Everything a self-fulfilled Shopify warehouse needs—none of the bloat. <a href="/compare/">Full breakdown &rarr;</a></p>
         </div>
 
         <div class="table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Warehouse Capability</th>
-                <th>Shopify Native Bin Field</th>
-                <th>Pick-List-Only Apps</th>
-                <th>Enterprise WMS (SKUSavvy / ShipHero)</th>
+                <th>Capability</th>
+                <th>Shopify Native</th>
+                <th>Google Sheets</th>
+                <th>Enterprise WMS</th>
                 <th class="col-bricksync">BrickSync</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Runs natively inside Shopify Admin</td>
+                <td>Lives natively inside Shopify Admin</td>
                 <td>Yes</td>
-                <td>Usually</td>
-                <td>No (separate app)</td>
-                <td class="col-bricksync">Yes (Embedded)</td>
+                <td class="tag-no">&mdash;</td>
+                <td class="tag-no">&mdash;</td>
+                <td class="col-bricksync">&check; Embedded</td>
               </tr>
               <tr>
                 <td>Instant partial / middle-of-SKU search</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
+                <td class="tag-no">&mdash;</td>
+                <td>Manual Ctrl+F</td>
                 <td>Separate UI</td>
-                <td class="col-bricksync">Yes (&lt;1s index)</td>
+                <td class="col-bricksync">&check; &lt;1s index</td>
               </tr>
               <tr>
-                <td>Works without renaming SKUs</td>
-                <td>Text field only</td>
-                <td>Varies</td>
+                <td>Real-time webhooks &amp; locked live stock</td>
+                <td class="tag-no">&mdash;</td>
+                <td class="tag-no">&mdash;</td>
                 <td>Separate DB</td>
-                <td class="col-bricksync">Yes (Metafield or Prefix)</td>
+                <td class="col-bricksync">&check; &lt;1s sync</td>
               </tr>
               <tr>
-                <td>500-SKU live grid w/ locked stock</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
-                <td>Separate UI</td>
-                <td class="col-bricksync">Yes (Live webhooks)</td>
+                <td>Bin-sorted Pick Lists + 4&times;6 thermal cards</td>
+                <td class="tag-no">&mdash;</td>
+                <td class="tag-no">&mdash;</td>
+                <td>Complex</td>
+                <td class="col-bricksync">&check; Built-in</td>
               </tr>
               <tr>
-                <td>Bin-sorted Pick Lists + barcode scan</td>
-                <td class="tag-no">No</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td class="col-bricksync">Yes (+ Not in Bin &rarr; Zero)</td>
-              </tr>
-              <tr>
-                <td>4&times;6 thermal cards w/ past 2–3 bins</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
-                <td class="col-bricksync">Yes (Rollo / Zebra ready)</td>
-              </tr>
-              <tr>
-                <td>Approval Hold + Change Log + Revert</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
+                <td>Approval Hold + Change Log + 1-Click Revert</td>
+                <td class="tag-no">&mdash;</td>
+                <td class="tag-no">&mdash;</td>
                 <td>Paid add-on</td>
-                <td class="col-bricksync">Yes (Built-in)</td>
+                <td class="col-bricksync">&check; Built-in</td>
               </tr>
               <tr>
-                <td>Duplicate barcode &amp; empty-bin health</td>
-                <td class="tag-no">No</td>
-                <td class="tag-no">No</td>
-                <td>Partial</td>
-                <td class="col-bricksync">Yes (1-click CSV)</td>
-              </tr>
-              <tr>
-                <td>Monthly Pricing</td>
+                <td>Monthly Cost</td>
                 <td>Basic only</td>
-                <td>$15–$39/mo</td>
-                <td>$200–$1,000+/mo</td>
-                <td class="col-bricksync">Free (40 SKUs) &middot; $29 / $59</td>
+                <td>Fragile scripts</td>
+                <td>$300–$1,000+/mo</td>
+                <td class="col-bricksync">$0 &middot; $29 &middot; $59</td>
               </tr>
             </tbody>
           </table>
@@ -360,8 +335,8 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header centered">
-          <p class="section-eyebrow">Shopify Managed Pricing</p>
-          <h2>Simple pricing on your Shopify invoice</h2>
+          <p class="section-eyebrow">Pricing</p>
+          <h2>Simple plans on your Shopify invoice</h2>
           <p>Free up to 40 SKUs. Paid plans include a 14-day free trial.</p>
           <div class="billing-toggle" role="group" aria-label="Billing interval">
             <button type="button" class="is-active" data-billing="monthly">Monthly</button>
@@ -373,47 +348,47 @@
           <div class="price-card">
             <div class="price-tier">Free</div>
             <div class="price-amount">$0 <span class="price-period">/ month</span></div>
-            <p class="price-desc">Test BrickSync live with zero upfront paywall.</p>
+            <p class="price-desc">Test live on your store with zero paywall.</p>
             <ul class="price-list">
-              <li>Up to 40 SKUs synced live from Shopify</li>
-              <li>Instant partial SKU &amp; barcode search</li>
+              <li>Up to 40 SKUs synced live</li>
+              <li>Partial SKU &amp; barcode search</li>
               <li>Catalog Grid, Change Log &amp; Bin Audit</li>
-              <li>Bin-sorted Pick Lists &amp; 4&times;6 preview</li>
-              <li>Bin Metafield or <code>BIN__SKU</code> prefix</li>
+              <li>Pick Lists &amp; 4&times;6 card preview</li>
             </ul>
             <a class="btn btn-secondary" href="/#get-started">Install Free</a>
           </div>
 
           <div class="price-card featured">
-            <div class="price-tier">Starter &middot; 14-Day Free Trial</div>
+            <div class="price-header-row">
+              <div class="price-tier">Starter</div>
+              <span class="price-popular">Popular</span>
+            </div>
             <div class="price-amount">
               <span data-price-monthly="$29" data-price-annual="$290">$29</span>
               <span class="price-period" data-period-monthly="/ month" data-period-annual="/ year">/ month</span>
             </div>
-            <p class="price-desc">For growing Shopify brands ditching spreadsheets.</p>
+            <p class="price-desc">14-day free trial &middot; Up to 2,500 SKUs.</p>
             <ul class="price-list">
-              <li>Up to 2,500 SKUs synced natively</li>
-              <li>500-SKU Catalog Grid w/ custom columns</li>
-              <li>Real-time webhooks (&lt;1s stock sync)</li>
-              <li>Bin-sorted Pick Lists + barcode scan</li>
-              <li>Bin Audit checklist &amp; 4&times;6 thermal cards</li>
+              <li>Full 500-SKU live Catalog Grid</li>
+              <li>Real-time webhooks (&lt;1s sync)</li>
+              <li>Bin-sorted Pick Lists + scan-to-pick</li>
+              <li>Bin Audit &amp; 4&times;6 thermal sheets</li>
             </ul>
             <a class="btn btn-primary" href="/#get-started">Start 14-Day Trial</a>
           </div>
 
           <div class="price-card">
-            <div class="price-tier">Warehouse Pro &middot; 14-Day Free Trial</div>
+            <div class="price-tier">Warehouse Pro</div>
             <div class="price-amount">
               <span data-price-monthly="$59" data-price-annual="$590">$59</span>
               <span class="price-period" data-period-monthly="/ month" data-period-annual="/ year">/ month</span>
             </div>
-            <p class="price-desc">Full floor control for high-SKU teams.</p>
+            <p class="price-desc">14-day free trial &middot; Unlimited SKUs.</p>
             <ul class="price-list">
-              <li>Unlimited SKUs &amp; multi-bin catalogs</li>
-              <li>500-SKU Bulk CSV Upload + diff preview</li>
-              <li>Staff vs. Manager roles &amp; Approval Queue</li>
-              <li>Immutable receipts, drift guard &amp; Revert</li>
-              <li>Bin Health, Empty Bins &amp; Velocity reports</li>
+              <li>500-SKU Bulk CSV Upload + diff</li>
+              <li>Staff vs. Manager Approval Queue</li>
+              <li>Immutable receipts &amp; 1-click Revert</li>
+              <li>Bin Health, Empty Bins &amp; Velocity</li>
             </ul>
             <a class="btn btn-secondary" href="/#get-started">Start 14-Day Trial</a>
           </div>
@@ -421,53 +396,14 @@
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow">Quick Answers</p>
-          <h2>Common warehouse questions</h2>
-          <p>See the top answers below or search all 25 in our <a href="/faq/">Q&amp;A Hub &rarr;</a></p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Why can’t Shopify Admin search partial SKUs?</summary>
-            <div class="faq-answer">
-              <p>Shopify Inventory only matches exact or start-of-SKU strings. BrickSync indexes your catalog in real time via webhooks so typing any partial code (like <code>5057</code>), barcode, or bin returns every matching variant in milliseconds.</p>
-            </div>
-          </details>
-          <details class="faq-item" open>
-            <summary>Do I have to rename my Shopify SKUs to track bins?</summary>
-            <div class="faq-answer">
-              <p>No. Use BrickSync’s built-in <code>bricksync.bin_location</code> metafield (zero SKU changes) or your existing <code>BIN__SKU</code> prefixes.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>How does BrickSync stop overselling during floor counts?</summary>
-            <div class="faq-answer">
-              <p>Live <code>Available</code>, <code>On Hand</code>, and <code>Committed</code> counts stay locked read-only beside separate <code>+Add</code>, <code>-Deduct</code>, and <code>Set New Total</code> inputs—and every write checks live Shopify stock first to block stale drift.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary>Is this related to the LEGO BrickLink BrickSync tool?</summary>
-            <div class="faq-answer">
-              <p>No. <strong>BrickSync Warehouse Inventory</strong> is a native Shopify Admin app by Rize Brands for physical ecommerce warehouses of any category.</p>
-            </div>
-          </details>
-        </div>
-
-        <p style="margin-top:22px;"><a class="btn btn-secondary" href="/faq/">Browse All 25 Questions &amp; Answers &rarr;</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="get-started">
+    <section class="section section-alt" id="get-started">
       <div class="container">
         <div class="cta-band">
           <div>
-            <h2>Install BrickSync on your Shopify store</h2>
-            <p>Free up to 40 SKUs. Enter your store domain to install directly inside Shopify Admin—or open the app and 1-page guide below.</p>
+            <h2>Install BrickSync in 60 seconds.</h2>
+            <p>Free up to 40 SKUs. Enter your Shopify store domain to launch directly in Shopify Admin.</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;min-width:340px;">
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:340px;">
             <form id="shopify-install-form" class="install-form">
               <div class="install-input-wrap">
                 <input id="shopify-store-input" type="text" placeholder="your-store" aria-label="Shopify store subdomain" autocomplete="off" />
@@ -475,9 +411,10 @@
               </div>
               <button type="submit" class="btn btn-primary btn-lg">Install Free &rarr;</button>
             </form>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a class="btn btn-secondary" href="https://bricksync-dev-postgres.onrender.com" target="_blank" rel="noopener noreferrer">Open BrickSync App</a>
-              <a class="btn btn-secondary" href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">1-Page Setup Guide</a>
+            <div class="cta-sublinks">
+              <a href="https://bricksync-dev-postgres.onrender.com" target="_blank" rel="noopener noreferrer">Open BrickSync App &nearr;</a>
+              <a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">1-Page Guide &nearr;</a>
+              <a href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch 6-Min Demo &nearr;</a>
             </div>
           </div>
         </div>
@@ -493,7 +430,7 @@
             <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
             <span>BrickSync</span>
           </a>
-          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:300px;">
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">
             Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.
           </p>
         </div>
@@ -503,22 +440,22 @@
             <li><a href="/problems/">Problems &amp; Solutions</a></li>
             <li><a href="/#features">Screenshots</a></li>
             <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/compare/">Compare WMS &amp; Apps</a></li>
+            <li><a href="/compare/">Compare</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Guides &amp; Q&amp;A</h4>
+          <h4>Resources</h4>
           <ul>
-            <li><a href="/faq/">25-Question FAQ Hub</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
             <li><a href="/story/">Founder Story</a></li>
-            <li><a href="/guides/shopify-partial-sku-search/">Partial SKU Search Guide</a></li>
-            <li><a href="/guides/shopify-cycle-counting-4x6-audit-cards/">4&times;6 Cycle Count Guide</a></li>
+            <li><a href="/guides/shopify-partial-sku-search/">Partial SKU Guide</a></li>
+            <li><a href="/guides/shopify-cycle-counting-4x6-audit-cards/">4&times;6 Audit Guide</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>App &amp; Legal</h4>
           <ul>
-            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">1-Page Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
             <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
             <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
             <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
@@ -526,8 +463,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Rize Brands &middot; BrickSync Warehouse Inventory for Shopify</span>
-        <span>Support: <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
       </div>
     </div>
   </footer>
