@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify Available vs. On Hand vs. Committed Inventory: How to Stop Overselling</title>
+  <meta name="description" content="Learn the exact difference between Available, On Hand, and Committed inventory in Shopify, why floor counts accidentally create phantom stock, and how to stop sending out-of-stock apology emails." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Shopify Available vs. On Hand vs. Committed Inventory: How to Stop Overselling" />
+  <meta property="og:description" content="Why typing physical shelf counts into Shopify Available creates instant oversells—and the exact floor workflow to eliminate phantom stock." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-01-catalog-grid.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Shopify Available vs. On Hand vs. Committed Inventory: How to Stop Overselling During Floor Counts",
+        "author": { "@type": "Person", "name": "Colin Stuckert" },
+        "publisher": { "@type": "Organization", "name": "Rize Brands", "url": "https://bricksyncapp.com/" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "mainEntityOfPage": "https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should warehouse staff count physical shelves against Shopify Available or On Hand?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always count physical shelves against On Hand, never Available. On Hand is the total physical units sitting in the bin (including units already Committed to unfulfilled customer orders). Typing physical shelf counts into Available adds phantom sellable units and immediately causes overselling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Shopify say we have 10 in stock when our warehouse bin has 0?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Phantom stock in Shopify almost always comes from four causes: staff overwriting Available instead of On Hand during counts, stale Google Sheets or CSV imports overwriting live orders, unlogged bin moves leaving a SKU in a second bin, or Continue selling when out of stock accidentally enabled on a variant."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Available vs. On Hand vs. Committed</div>
+        <h1>Shopify Available vs. On Hand vs. Committed Inventory: How to Stop Overselling During Floor Counts</h1>
+        <p class="lead">Nothing hurts a Shopify brand faster than Shopify saying “10 in stock” while the physical shelf has zero—forcing your team to send “sorry, we don’t have it” emails. Here is the exact math and floor rule that stops it.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Rule:</strong> In Shopify, <strong>On Hand</strong> = total physical units sitting on your shelf (including units waiting to be packed). <strong>Committed</strong> = units already bought in unfulfilled orders. <strong>Available</strong> = <code>On Hand − Committed</code> (what shoppers can still buy). <strong>Always count physical shelves against On Hand—never Available.</strong>
+        </div>
+
+        <h2>The exact mistake that causes instant oversells</h2>
+        <p>Imagine a popular SKU has <strong>6 physical units</strong> sitting in bin <code>A1-02</code> right now, and <strong>4 unfulfilled orders</strong> waiting on your packing table:</p>
+        <ul>
+          <li><strong>On Hand:</strong> <code>6</code> (physical units on the shelf)</li>
+          <li><strong>Committed:</strong> <code>4</code> (already sold, not yet marked fulfilled)</li>
+          <li><strong>Available:</strong> <code>2</code> (the only 2 units left to sell online)</li>
+        </ul>
+        <p>Now a warehouse worker walks over to bin <code>A1-02</code>, counts 6 units on the shelf, opens Shopify (or a synced Google Sheet), and types <code>6</code> into <strong>Available</strong>. Shopify immediately bumps On Hand to <code>10</code> and puts <code>6</code> units up for sale—even though 4 of those 6 already belong to paid customers. Four new shoppers check out, and now you’re emailing customers to apologize and issue refunds.</p>
+
+        <h2>The 4 real-world causes of Shopify phantom inventory</h2>
+        <ol>
+          <li><strong>Counting against Available instead of On Hand:</strong> Especially dangerous on busy mornings before orders are packed and fulfilled.</li>
+          <li><strong>Google Sheets / CSV export lag:</strong> You export inventory at 9:00 AM, count bins until 11:30 AM, and re-import—silently overwriting every order that came in during those 2.5 hours.</li>
+          <li><strong>Unlogged staff edits:</strong> When multiple agents or packers edit live quantities directly in Shopify without an approval hold or audit trail, typos go unnoticed until an order stalls.</li>
+          <li><strong>Per-variant “Continue selling when out of stock” flags:</strong> One accidentally checked box on a bestselling variant will happily keep taking orders all weekend at negative stock.</li>
+        </ol>
+
+        <h2>How BrickSync eliminates phantom stock inside Shopify Admin</h2>
+        <p>We built <strong>BrickSync Warehouse Inventory</strong> after hitting this exact oversell loop in our own multi-thousand-SKU warehouse:</p>
+        <ul>
+          <li><strong>Locked Live Stock Columns:</strong> In BrickSync’s 500-SKU Catalog Grid, <code>Available</code>, <code>On Hand</code>, and <code>Committed</code> are read-only and displayed side-by-side next to separate <code>+ Add</code>, <code>- Deduct</code>, and <code>Set New Total</code> edit columns.</li>
+          <li><strong>Sub-Second Webhook Sync:</strong> Every Shopify order or edit updates the grid in under 1 second—eliminating spreadsheet export lag completely.</li>
+          <li><strong>Pre-Write Drift Protection + Manager Approval Hold:</strong> If a customer buys a SKU between when staff counted the shelf and when a manager approves the batch, BrickSync detects the drift and blocks the stale overwrite.</li>
+          <li><strong>1-Click “Not in Bin &rarr; Zero” &amp; 1-Click Revert:</strong> If a picker hits an empty bin, they flag it immediately before another customer buys it—and every live Shopify write is logged in the Master Change Log with 1-click Revert.</li>
+        </ul>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-01-catalog-grid.png" alt="BrickSync Catalog Grid showing locked Available, On Hand, and Committed stock beside edit columns" width="1600" height="900" />
+          <figcaption>Locked live stock columns sit beside separate +Add, -Deduct, Set New Total, and New Bin edit fields so staff never overwrite committed units.</figcaption>
+        </figure>
+
+        <p>Try our free browser tools: <a href="/tools/4x6-audit-card/">Free 4&times;6 Thermal Bin Audit Card Generator &rarr;</a> &middot; <a href="/tools/sku-bin-formatter/">Free Shopify SKU/Bin &amp; Duplicate-Barcode Checker &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">
+            Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script src="/site.js"></script>
+</body>
+</html>

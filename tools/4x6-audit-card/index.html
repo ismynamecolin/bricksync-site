@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free 4x6 Thermal Bin Audit Card Generator (Rollo &amp; Zebra) — BrickSync</title>
+  <meta name="description" content="Free printable 4x6 thermal warehouse bin audit card generator for Shopify stores. Print crisp shelf cycle-count sheets with live On Hand vs Available, past 2-3 historical bins, and note lines straight to your Rollo, Zebra, or Dymo printer." />
+  <link rel="canonical" href="https://bricksyncapp.com/tools/4x6-audit-card/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 4x6 Thermal Bin Audit Card Generator (Rollo &amp; Zebra) — BrickSync" />
+  <meta property="og:description" content="Generate and print 4x6 thermal bin audit sheets with SKU check boxes, On Hand vs Committed stock, past 2-3 bins, and floor note lines. Free, browser-only, no signup." />
+  <meta property="og:url" content="https://bricksyncapp.com/tools/4x6-audit-card/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-03-bin-audit.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .tool-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
+    .tool-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field textarea { width: 100%; padding: 9px 11px; font-family: inherit; font-size: 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+    .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .sku-editor-row { display: grid; grid-template-columns: 1.15fr 1.3fr 64px 64px 32px; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .sku-editor-row input { padding: 7px 8px; font-size: 13px; border: 1px solid var(--border-strong); border-radius: 6px; }
+    .sku-editor-head { display: grid; grid-template-columns: 1.15fr 1.3fr 64px 64px 32px; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; margin: 14px 0 6px; }
+    .icon-rm { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; height: 32px; cursor: pointer; font-weight: 700; color: var(--ink-muted); }
+    .icon-rm:hover { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+
+    /* Real 4x6 Thermal Preview */
+    .thermal-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .thermal-card {
+      width: 384px; /* 4in @ 96dpi */
+      min-height: 576px; /* 6in @ 96dpi */
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 4px;
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+      font-family: 'Inter', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #000; padding-bottom: 10px; margin-bottom: 10px; }
+    .tc-bin-label { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .tc-bin-code { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 800; line-height: 1.05; margin-top: 2px; }
+    .tc-meta { text-align: right; font-size: 11px; line-height: 1.45; }
+    .tc-past { border: 1.5px solid #000; padding: 6px 8px; margin-bottom: 10px; font-size: 11.5px; }
+    .tc-past strong { text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em; display: block; margin-bottom: 2px; }
+    .tc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .tc-table th { border-bottom: 1.5px solid #000; text-align: left; padding: 4px 3px; font-size: 10px; text-transform: uppercase; }
+    .tc-table td { border-bottom: 1px dashed #666; padding: 6px 3px; vertical-align: top; }
+    .tc-chk { width: 16px; height: 16px; border: 1.5px solid #000; display: inline-block; }
+    .tc-sku { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; }
+    .tc-title { font-size: 10.5px; color: #222; }
+    .tc-notes { margin-top: 14px; border-top: 2px solid #000; padding-top: 8px; }
+    .tc-notes-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .tc-line { border-bottom: 1px solid #000; height: 22px; margin-bottom: 6px; }
+    .tc-footer { display: flex; justify-content: space-between; font-size: 9.5px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #000; }
+
+    @media (max-width: 920px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .thermal-card { width: 100%; max-width: 384px; }
+    }
+    @media print {
+      @page { size: 4in 6in; margin: 0.12in; }
+      body * { visibility: hidden !important; }
+      #thermal-card, #thermal-card * { visibility: visible !important; }
+      #thermal-card {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 3.76in !important;
+        min-height: 5.76in !important;
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free 4x6 Thermal Bin Audit Card Generator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://bricksyncapp.com/tools/4x6-audit-card/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free browser tool to generate and print 4x6 thermal warehouse bin audit cards for Rollo, Zebra, and Dymo printers with SKU checklists, On Hand vs Committed stock, past 2-3 historical bins, and floor note lines."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will these 4x6 bin audit cards print on a Rollo, Zebra, or Dymo shipping label printer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clicking Print 4x6 Thermal Card uses exact 4in x 6in print formatting in high-contrast black and white so it prints directly onto standard 4x6 thermal shipping labels with no ink or office printer required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why print past 2-3 historical bins on a floor audit card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When an item is missing from its current bin during a cycle count or pick run, it is frequently sitting in one of its previous 2-3 bins. Printing historical bins on the 4x6 card lets warehouse staff check old locations in 10 seconds instead of marking phantom shrinkage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / 4&times;6 Thermal Bin Audit Card Generator</div>
+        <h1>Free 4&times;6 Thermal Bin Audit Card Generator</h1>
+        <p class="lead">Build and print a crisp 4&times;6 floor cycle-count sheet straight to your Rollo, Zebra, or Dymo shipping label printer—with live <code>On Hand</code> vs. <code>Committed</code> counts, past 2–3 historical bins, and physical note lines. 100% free, runs locally in your browser.</p>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="container">
+        <div class="tool-grid">
+          <div class="tool-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+              <h2 style="margin:0;font-size:1.2rem;">Card Details</h2>
+              <div style="display:flex;gap:8px;">
+                <button id="btn-sample" class="btn btn-secondary" type="button" style="padding:7px 12px;font-size:13px;">Load Sample Bin (ZZ9)</button>
+                <button id="btn-print" class="btn btn-primary" type="button" style="padding:7px 14px;font-size:13px;">Print 4&times;6 Thermal Card</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="in-bin">Bin Code</label>
+                <input id="in-bin" type="text" value="ZZ9" placeholder="e.g., A1-02 or ZZ9" />
+              </div>
+              <div class="field">
+                <label for="in-store">Store / Warehouse Name</label>
+                <input id="in-store" type="text" value="Main Warehouse" placeholder="Your store name" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="in-past">Past 2–3 Historical Bins</label>
+                <input id="in-past" type="text" value="A4-02 → B2-11 → ZZ9" placeholder="e.g., A4-02 → B2-11" />
+              </div>
+              <div class="field">
+                <label for="in-auditor">Auditor / Shift</label>
+                <input id="in-auditor" type="text" value="AM Floor Audit" placeholder="Name or shift" />
+              </div>
+            </div>
+
+            <div class="sku-editor-head">
+              <span>SKU / Core Code</span>
+              <span>Item Name</span>
+              <span>On Hand</span>
+              <span>Comm.</span>
+              <span></span>
+            </div>
+            <div id="sku-rows"></div>
+            <button id="btn-add-row" class="btn btn-secondary" type="button" style="margin-top:8px;padding:7px 12px;font-size:13px;">+ Add SKU Row</button>
+
+            <p style="font-size:13px;color:var(--ink-muted);margin:18px 0 0;">
+              <strong>Print tip:</strong> In your browser print dialog, select your 4&times;6 thermal printer (Rollo / Zebra / Dymo), set Paper Size to <code>4 x 6 in</code>, and disable Headers &amp; Footers.
+            </p>
+          </div>
+
+          <div class="thermal-wrap">
+            <div id="thermal-card" class="thermal-card" aria-label="4x6 thermal bin audit card preview">
+              <div>
+                <div class="tc-top">
+                  <div>
+                    <div class="tc-bin-label">BIN AUDIT CARD (4&times;6)</div>
+                    <div id="pv-bin" class="tc-bin-code">ZZ9</div>
+                  </div>
+                  <div class="tc-meta">
+                    <div id="pv-store" style="font-weight:700;">Main Warehouse</div>
+                    <div id="pv-date"></div>
+                    <div id="pv-auditor">AM Floor Audit</div>
+                  </div>
+                </div>
+
+                <div class="tc-past">
+                  <strong>Past 2–3 Historical Bins (Check First If Missing):</strong>
+                  <span id="pv-past" class="mono">A4-02 &rarr; B2-11 &rarr; ZZ9</span>
+                </div>
+
+                <table class="tc-table">
+                  <thead>
+                    <tr>
+                      <th style="width:22px;">OK</th>
+                      <th>SKU &amp; Item</th>
+                      <th style="width:42px;text-align:right;">OnHnd</th>
+                      <th style="width:38px;text-align:right;">Avail</th>
+                      <th style="width:44px;text-align:right;">Actual</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pv-tbody"></tbody>
+                </table>
+              </div>
+
+              <div>
+                <div class="tc-notes">
+                  <div class="tc-notes-title">Floor Notes / Recount / Misplaced Bin:</div>
+                  <div class="tc-line"></div>
+                  <div class="tc-line"></div>
+                </div>
+                <div class="tc-footer">
+                  <span>Count against ON HAND (never Available)</span>
+                  <strong>bricksyncapp.com</strong>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-print-2" class="btn btn-primary" type="button">Print 4&times;6 Thermal Card</button>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:48px;">
+          <div>
+            <h2>Want 1-click 4&times;6 audit cards auto-filled from live Shopify stock &amp; bin history?</h2>
+            <p>BrickSync Warehouse Inventory pulls every SKU in a bin, live On Hand / Committed / Available counts, and the real past 2–3 historical bins straight from Shopify Admin—free up to 40 SKUs.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/#get-started">Start Free (40 SKUs)</a>
+            <a class="btn btn-secondary" href="/guides/shopify-cycle-counting-4x6-audit-cards/">Read Cycle-Count SOP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">
+            Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site.js"></script>
+  <script>
+    (() => {
+      const rowsEl = document.getElementById('sku-rows');
+      const pvTbody = document.getElementById('pv-tbody');
+      const pvDate = document.getElementById('pv-date');
+      pvDate.textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      let items = [
+        { sku: 'ZZ9__114__V0', title: 'Core Component #114 (V0)', onHand: 14, comm: 2 },
+        { sku: 'ZZ9__5057__BLU', title: 'Connector Pack 5057 Blue', onHand: 6, comm: 1 },
+        { sku: 'ZZ9__0264__STD', title: 'Standard Baseplate 0264', onHand: 0, comm: 0 }
+      ];
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function renderPreview() {
+        document.getElementById('pv-bin').textContent = document.getElementById('in-bin').value.trim() || 'BIN';
+        document.getElementById('pv-store').textContent = document.getElementById('in-store').value.trim() || 'Warehouse';
+        document.getElementById('pv-past').textContent = document.getElementById('in-past').value.trim() || 'None recorded';
+        document.getElementById('pv-auditor').textContent = document.getElementById('in-auditor').value.trim() || '';
+        pvTbody.innerHTML = items.map((it) => {
+          const onHand = Number(it.onHand) || 0;
+          const comm = Number(it.comm) || 0;
+          const avail = Math.max(0, onHand - comm);
+          return `<tr>
+            <td><span class="tc-chk"></span></td>
+            <td><div class="tc-sku">${esc(it.sku)}</div><div class="tc-title">${esc(it.title)}</div></td>
+            <td style="text-align:right;font-weight:700;">${onHand}</td>
+            <td style="text-align:right;">${avail}</td>
+            <td style="text-align:right;">____</td>
+          </tr>`;
+        }).join('');
+      }
+
+      function renderEditor() {
+        rowsEl.innerHTML = '';
+        items.forEach((it, idx) => {
+          const row = document.createElement('div');
+          row.className = 'sku-editor-row';
+          row.innerHTML = `
+            <input type="text" value="${esc(it.sku)}" data-f="sku" aria-label="SKU" />
+            <input type="text" value="${esc(it.title)}" data-f="title" aria-label="Item title" />
+            <input type="number" value="${it.onHand}" data-f="onHand" aria-label="On Hand" />
+            <input type="number" value="${it.comm}" data-f="comm" aria-label="Committed" />
+            <button type="button" class="icon-rm" aria-label="Remove row">&times;</button>
+          `;
+          row.querySelectorAll('input').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              items[idx][inp.dataset.f] = inp.type === 'number' ? Number(inp.value) : inp.value;
+              renderPreview();
+            });
+          });
+          row.querySelector('.icon-rm').addEventListener('click', () => {
+            items.splice(idx, 1);
+            renderEditor();
+            renderPreview();
+          });
+          rowsEl.appendChild(row);
+        });
+      }
+
+      ['in-bin', 'in-store', 'in-past', 'in-auditor'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderPreview);
+      });
+
+      document.getElementById('btn-add-row').addEventListener('click', () => {
+        items.push({ sku: '', title: '', onHand: 0, comm: 0 });
+        renderEditor();
+        renderPreview();
+      });
+
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        document.getElementById('in-bin').value = 'ZZ9';
+        document.getElementById('in-store').value = 'Main Warehouse';
+        document.getElementById('in-past').value = 'A4-02 → B2-11 → ZZ9';
+        document.getElementById('in-auditor').value = 'AM Floor Audit';
+        items = [
+          { sku: 'ZZ9__114__V0', title: 'Core Component #114 (V0)', onHand: 14, comm: 2 },
+          { sku: 'ZZ9__5057__BLU', title: 'Connector Pack 5057 Blue', onHand: 6, comm: 1 },
+          { sku: 'ZZ9__0264__STD', title: 'Standard Baseplate 0264', onHand: 0, comm: 0 }
+        ];
+        renderEditor();
+        renderPreview();
+      });
+
+      const doPrint = () => window.print();
+      document.getElementById('btn-print').addEventListener('click', doPrint);
+      document.getElementById('btn-print-2').addEventListener('click', doPrint);
+
+      renderEditor();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

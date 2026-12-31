@@ -33,3 +33,13 @@
 - Terms of Service: https://bricksync-dev-postgres.onrender.com/terms
 - Support: https://bricksync-dev-postgres.onrender.com/support (info@rizebrands.co)
 - Walkthrough Video: https://youtu.be/-OOLuWgMb-g
+
+## Free Interactive Browser Tools (No Login Required)
+- Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
+- Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
+
+## Additional Guides & Comparisons
+- Guides & Free Tools Hub: https://bricksyncapp.com/guides/
+- Best Shopify Stocky Alternative for Warehouse Bins (2026): https://bricksyncapp.com/compare/shopify-stocky-alternative/
+- Guide — Shopify Available vs. On Hand vs. Committed Inventory (Stop Overselling): https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/
+- Guide — How to Replace Google Sheets for Shopify Warehouse Inventory: https://bricksyncapp.com/guides/replace-google-sheets-shopify-inventory/
