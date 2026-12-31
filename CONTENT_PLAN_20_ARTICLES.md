@@ -30,7 +30,7 @@
 - `[LIVE]` `/tools/oversell-cost-calculator/` — Free Shopify Oversell & Phantom Stock Cost Calculator
 
 ## Next Distribution Moves (Post-20-Article Launch)
-- Submit `https://bricksyncapp.com/sitemap.xml` to Google Search Console & Bing Webmaster Tools (feeds ChatGPT Search)
-- Update YouTube video (`https://youtu.be/-OOLuWgMb-g`) description, timestamps & tags (flip public once Shopify Ref #165768 approves)
+- `[DONE]` Submitted `https://bricksyncapp.com/sitemap.xml` to Google Search Console & Bing Webmaster Tools
 - Share the 3 free browser tools in value-first replies on `r/shopify` and `community.shopify.com`
-- Once Shopify approves Ref #165768: swap CTAs on `bricksyncapp.com` to live Shopify App Store install URL + merge post-approval in-app review prompt
+- Once Shopify approves Ref #165768: merge `feat/post-approval-polish` Draft PR, install on Brick Bros as Customer #1, and swap CTAs on `bricksyncapp.com` to live Shopify App Store install URL
+- *(Standing rule: do not suggest YouTube description/timestamp edits.)*
