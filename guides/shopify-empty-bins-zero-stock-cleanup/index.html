@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Find Empty Warehouse Bins &amp; Zero-Stock SKUs Clogging Your Shopify Pick Shelves</title>
+  <meta name="description" content="Running out of warehouse shelf space? Learn how to instantly surface zero-stock SKUs occupying prime pick bins and reclaim empty bins ready to reuse inside Shopify Admin." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-empty-bins-zero-stock-cleanup/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Find Empty Warehouse Bins &amp; Zero-Stock SKUs in Shopify" />
+  <meta property="og:description" content="Stop buying extra shelving before reclaiming prime pick bins occupied by sold-out SKUs." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-empty-bins-zero-stock-cleanup/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-05-reports-health.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Reclaim Empty Warehouse Bins in Shopify",
+        "description": "Identify zero-stock SKUs still assigned to active pick bins and verify empty shelves ready to reuse for incoming restocks.",
+        "step": [
+          { "@type": "HowToStep", "name": "Open Reports & Health inside BrickSync", "text": "View live KPI counts for Active SKUs, Active Pick Bins, Out-of-Stock SKUs in Bins, and Empty Bins Ready to Reuse." },
+          { "@type": "HowToStep", "name": "Filter out bins that still hold another in-stock SKU", "text": "Only reclaim a bin when every SKU assigned to that bin has zero physical On Hand stock—never overwrite a shared bin holding active inventory." },
+          { "@type": "HowToStep", "name": "Spot-verify with a 4x6 audit card before reassigning", "text": "Walk the empty bin list with a 4x6 thermal sheet to confirm zero stray units sit on the shelf, then assign incoming restocks cleanly." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find which warehouse bins are completely empty in Shopify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's native admin cannot group inventory by bin to find bins where total stock across every assigned SKU equals zero. BrickSync Warehouse Inventory's Reports & Health dashboard automatically lists every zero-stock pick bin and empty bin ready to reuse, exportable to CSV in one click."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Empty Bins &amp; Zero-Stock Cleanup</div>
+        <h1>How to Find Empty Warehouse Bins &amp; Zero-Stock SKUs Clogging Your Shopify Pick Shelves</h1>
+        <p class="lead">Most high-SKU warehouses don’t actually have a space problem—they have 150 to 300 prime waist-level pick bins still assigned to discontinued or sold-out SKUs.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Before buying more racking or renting overflow space, run a weekly <strong>Empty Bins &amp; Zero-Stock Cleanup</strong>. Inside <strong>BrickSync Reports &amp; Health</strong>, you immediately see every pick bin where total <code>On Hand</code> stock across all assigned SKUs equals zero—so your receiving team knows exact open bins ready for incoming pallets.
+        </div>
+
+        <h2>The costly trap: marking a shared bin “empty” by mistake</h2>
+        <p>If you try to find empty bins with a basic Shopify CSV filter (<code>On Hand = 0</code>), you’ll accidentally flag bins that hold <em>two</em> SKUs—one at <code>0</code> and another at <code>45</code> units! Reassigning that bin creates an instant multi-bin collision.</p>
+        <p>A bin is only truly <strong>Empty &amp; Ready to Reuse</strong> when <em>every</em> variant mapped to that bin has <code>0</code> physical units—and you’ve done a 5-second visual sweep on the shelf to confirm no uncounted units were left behind.</p>
+
+        <h2>Weekly 10-minute shelf reclamation routine</h2>
+        <ol>
+          <li><strong>Open BrickSync &rarr; Reports &amp; Health:</strong> Check your live KPI cards: Active SKUs, Active Pick Bins, Out-of-Stock SKUs in Bins, and Empty Bins Ready.</li>
+          <li><strong>Export or walk the Empty Bins list:</strong> Confirm physically that each bin is clear (or flag stray stock via <strong>Bin Audit</strong>).</li>
+          <li><strong>Clear discontinued SKUs from pick bins:</strong> Move retired SKUs to a non-pick prefix (or clear their <code>bricksync.bin_location</code> metafield) so your active pick map stays lean.</li>
+          <li><strong>Hand the open-bin list to Receiving:</strong> Incoming boxes go straight into prime, waist-height empty bins instead of piling up on the dock.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-05-reports-health.png" alt="BrickSync Reports and Health showing Empty Bins Ready and OOS in Bins KPIs" width="1600" height="900" />
+          <figcaption>Reports &amp; Health surfaces Active Pick Bins, OOS in Bins, Empty Bins Ready, and Duplicate Barcodes in one read-only dashboard.</figcaption>
+        </figure>
+
+        <p>Next guide: <a href="/guides/shopify-warehouse-receiving-putaway-sop/">The 15-Minute Shopify Warehouse Receiving &amp; Putaway SOP &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img id="lightbox-img" src="" alt="" /></div>
+  <script src="/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Shopify Oversell &amp; Phantom Stock Cost Calculator — BrickSync</title>
+  <meta name="description" content="Calculate how much phantom inventory, out-of-stock apology emails, split-shipment postage, and lost repeat customers are silently costing your Shopify store every month." />
+  <link rel="canonical" href="https://bricksyncapp.com/tools/oversell-cost-calculator/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Shopify Oversell &amp; Phantom Stock Cost Calculator" />
+  <meta property="og:description" content="Quantify the true monthly dollar cost of Shopify oversells, support tickets, split-ship postage, and lost margin—in 15 seconds." />
+  <meta property="og:url" content="https://bricksyncapp.com/tools/oversell-cost-calculator/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-01-catalog-grid.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .calc-field input[type="number"] { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; background: var(--surface); color: var(--ink); }
+    .res-hero { background: var(--ink); color: #fff; border-radius: var(--radius-md); padding: 26px; margin-bottom: 16px; }
+    .res-hero .big { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #34d399; }
+    .res-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+    .res-row:last-child { border-bottom: none; }
+    @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Shopify Oversell & Phantom Stock Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://bricksyncapp.com/tools/oversell-cost-calculator/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free interactive calculator that estimates monthly and annual profit lost to Shopify oversells, out-of-stock refunds, split-ship postage, and customer support handling."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Oversell Cost Calculator</div>
+        <h1>Free Shopify Oversell &amp; Phantom Stock Cost Calculator</h1>
+        <p class="lead">Every time Shopify says “in stock” while the bin is empty, you lose way more than one item’s margin—you pay for support time, split-shipment postage, bonus store credits, and lost repeat orders. Plug in your store’s real numbers below.</p>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="container">
+        <div class="calc-grid">
+          <div class="card">
+            <h2 style="font-size:1.25rem;margin-bottom:18px;">Your Monthly Warehouse Numbers</h2>
+            <div class="calc-field">
+              <label for="c-orders">Monthly oversold / OOS-apology orders</label>
+              <input id="c-orders" type="number" min="0" value="18" />
+            </div>
+            <div class="calc-field">
+              <label for="c-margin">Average lost gross margin / refund per OOS order ($)</label>
+              <input id="c-margin" type="number" min="0" value="24" />
+            </div>
+            <div class="calc-field">
+              <label for="c-postage">Extra reship / split-shipment postage + bonus credit ($)</label>
+              <input id="c-postage" type="number" min="0" value="9" />
+            </div>
+            <div class="calc-field">
+              <label for="c-mins">Staff + CS minutes wasted per oversell (search + email + refund)</label>
+              <input id="c-mins" type="number" min="0" value="15" />
+            </div>
+            <div class="calc-field">
+              <label for="c-rate">Loaded staff hourly cost ($/hr)</label>
+              <input id="c-rate" type="number" min="0" value="28" />
+            </div>
+            <div class="calc-field" style="margin-bottom:0;">
+              <label for="c-hours">Weekly hours wasted hunting SKUs or fixing Google Sheets</label>
+              <input id="c-hours" type="number" min="0" value="4" />
+            </div>
+          </div>
+
+          <div>
+            <div class="res-hero">
+              <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">Estimated Monthly Phantom-Stock &amp; Sheet Drag</div>
+              <div id="r-monthly" class="big">$1,168 / mo</div>
+              <div id="r-annual" style="font-size:15px;color:#cbd5e1;margin-top:8px;">$14,016 / year lost to oversells, reships &amp; manual lookup time</div>
+            </div>
+
+            <div class="card">
+              <div class="res-row"><span>Direct lost margin &amp; OOS refunds</span><strong id="r-margin" class="mono">$432</strong></div>
+              <div class="res-row"><span>Extra reship postage &amp; apology credits</span><strong id="r-postage" class="mono">$162</strong></div>
+              <div class="res-row"><span>Support &amp; floor search time on oversells</span><strong id="r-cs" class="mono">$126</strong></div>
+              <div class="res-row"><span>Weekly SKU search &amp; spreadsheet labor</span><strong id="r-sheet" class="mono">$448</strong></div>
+              <div class="res-row"><span><strong>BrickSync Warehouse Pro ($59/mo) payback</strong></span><strong id="r-roi" class="mono" style="color:var(--accent);">19.8x ROI</strong></div>
+            </div>
+
+            <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="/#get-started">Start Free (Up to 40 SKUs)</a>
+              <a class="btn btn-secondary" href="/guides/shopify-available-vs-on-hand-committed/">How to Stop Overselling &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site.js"></script>
+  <script>
+    (() => {
+      const ids = ['c-orders', 'c-margin', 'c-postage', 'c-mins', 'c-rate', 'c-hours'];
+      const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      function update() {
+        const orders = Number(document.getElementById('c-orders').value) || 0;
+        const margin = Number(document.getElementById('c-margin').value) || 0;
+        const postage = Number(document.getElementById('c-postage').value) || 0;
+        const mins = Number(document.getElementById('c-mins').value) || 0;
+        const rate = Number(document.getElementById('c-rate').value) || 0;
+        const hours = Number(document.getElementById('c-hours').value) || 0;
+
+        const mMargin = orders * margin;
+        const mPostage = orders * postage;
+        const mCs = orders * (mins / 60) * rate;
+        const mSheet = hours * 4.33 * rate;
+        const total = mMargin + mPostage + mCs + mSheet;
+        const roi = total > 0 ? (total / 59).toFixed(1) + 'x ROI' : '—';
+
+        document.getElementById('r-margin').textContent = fmt(mMargin);
+        document.getElementById('r-postage').textContent = fmt(mPostage);
+        document.getElementById('r-cs').textContent = fmt(mCs);
+        document.getElementById('r-sheet').textContent = fmt(mSheet);
+        document.getElementById('r-monthly').textContent = fmt(total) + ' / mo';
+        document.getElementById('r-annual').textContent = fmt(total * 12) + ' / year lost to oversells, reships & manual lookup time';
+        document.getElementById('r-roi').textContent = roi;
+      }
+      ids.forEach((id) => document.getElementById(id).addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>

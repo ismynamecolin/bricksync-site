@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to See Who Changed Inventory in Shopify (and Undo Bad Edits in 1 Click)</title>
+  <meta name="description" content="Shopify's native adjustment history hides per-variant edits across hundreds of pages and has no bulk undo. Learn how to keep a Master Change Log with before/after diffs, CSV export, and 1-click Revert." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-inventory-change-log-revert/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to See Who Changed Inventory in Shopify (and Undo Bad Edits in 1 Click)" />
+  <meta property="og:description" content="Track every Shopify bin move, count edit, dry-run check, and live write in one chronological Master Change Log with 1-click Revert." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-inventory-change-log-revert/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-02-change-log.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to See Who Changed Inventory in Shopify (and Undo Bad Stock Edits in 1 Click)",
+        "author": { "@type": "Person", "name": "Colin Stuckert" },
+        "publisher": { "@type": "Organization", "name": "Rize Brands", "url": "https://bricksyncapp.com/" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "mainEntityOfPage": "https://bricksyncapp.com/guides/shopify-inventory-change-log-revert/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I view a single master inventory change log across all products in Shopify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's native adjustment history must be opened one variant at a time and does not track bin moves or offer 1-click undo. BrickSync Warehouse Inventory provides a top-level Master Change Log across your entire store showing every stock change, bin move, staff actor, before/after diff, CSV export, and 1-click Revert."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does Shopify keep native inventory adjustment history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's built-in variant adjustment history only retains 180 days of logs and cannot be exported in bulk as a bin-move audit trail. BrickSync persists durable audit receipts in Postgres with full CSV export anytime."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Master Change Log &amp; 1-Click Revert</div>
+        <h1>How to See Who Changed Inventory in Shopify (and Undo Bad Stock Edits in 1 Click)</h1>
+        <p class="lead">When 30 units vanish overnight or a bestselling SKU suddenly shows a different bin, clicking into products one-by-one inside Shopify Admin wastes hours—and Shopify gives you no Undo button.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Native Shopify only lets you inspect adjustment history one variant at a time (limited to 180 days, no bin-move history, and no 1-click undo). <strong>BrickSync Warehouse Inventory</strong> puts a store-wide <strong>Master Change Log</strong> right on the top navigation bar—recording every stock edit, bin move, staff/manager actor, exact <code>before &rarr; after</code> diff, CSV backup export, and <strong>1-click Revert</strong>.
+        </div>
+
+        <h2>Why Shopify’s native adjustment history fails warehouse managers</h2>
+        <ul>
+          <li><strong>Variant-by-variant tunnel vision:</strong> You can’t see “everything changed by Warehouse Staff today” in a single chronological feed.</li>
+          <li><strong>Zero bin-move audit trail:</strong> Shopify logs stock quantity deltas, not physical shelf relocations.</li>
+          <li><strong>No 1-click Revert:</strong> If a bad CSV import or staff typo changes 40 rows, you have to manually reconstruct old numbers from memory or backups.</li>
+        </ul>
+
+        <h2>What BrickSync’s Master Change Log tracks automatically</h2>
+        <ol>
+          <li><strong>Chronological Store-Wide Feed:</strong> Filter by SKU, bin, staff/manager actor, or outcome (<code>applied_verified</code>, <code>dry_run_verified</code>, <code>rejected</code>) in milliseconds.</li>
+          <li><strong>Exact Before &rarr; After Diffs:</strong> See both quantity changes (<code>On Hand 14 &rarr; 12</code>) and bin moves (<code>A4-02 &rarr; ZZ9</code>) with timestamps and reason notes.</li>
+          <li><strong>Immutable Receipts + 1-Click Revert:</strong> Every live Shopify write saves an immutable Postgres receipt. Click <strong>Revert</strong> on any applied receipt to pre-load the exact safe rollback into Quick Item Fix.</li>
+          <li><strong>1-Click CSV Export:</strong> Export your complete inventory change log anytime for bookkeeping, shrinkage reviews, or quarterly audits.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-02-change-log.png" alt="BrickSync Master Change Log showing KPI summary, before/after diffs, and 1-click Revert" width="1600" height="900" />
+          <figcaption>BrickSync’s top-level Master Change Log shows KPIs, live write badges, search/filters, CSV export, and 1-click Revert.</figcaption>
+        </figure>
+
+        <p>Keep reading: <a href="/guides/shopify-staff-inventory-permissions-approval/">How to Stop Staff From Accidentally Overwriting Live Stock &rarr;</a> &middot; <a href="/faq/">All 25 Shopify Warehouse Q&amp;As &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img id="lightbox-img" src="" alt="" /></div>
+  <script src="/site.js"></script>
+</body>
+</html>

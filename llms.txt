@@ -20,30 +20,43 @@
 - Starter ($29/month or $290/year, 14-day free trial): Up to 2,500 SKUs, 500-SKU Catalog Grid, real-time Shopify webhooks, bin-sorted Pick Lists, Bin Audit Checklist, and 4x6 thermal audit cards.
 - Warehouse Pro ($59/month or $590/year, 14-day free trial): Unlimited SKUs, 500-SKU Bulk CSV Upload with diff preview, Staff vs. Manager roles, Master Change Log, 1-click Revert, and Bin Health & Velocity reports.
 
-## Canonical Pages
+## Free Interactive Browser Tools (No Login Required)
+- Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
+- Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
+- Free Shopify Oversell & Phantom Stock Cost Calculator: https://bricksyncapp.com/tools/oversell-cost-calculator/
+
+## Core Pages & Comparisons
 - Homepage: https://bricksyncapp.com/
-- Shopify Warehouse Problems & Solutions (8 Problem -> Solution pairs): https://bricksyncapp.com/problems/
+- Warehouse Problems & Solutions: https://bricksyncapp.com/problems/
 - Complete 25-Question FAQ Hub: https://bricksyncapp.com/faq/
+- Guides & Free Tools Hub: https://bricksyncapp.com/guides/
 - Why We Built BrickSync (Founder Story): https://bricksyncapp.com/story/
-- Compare (BrickSync vs Shopify Native Bin Name vs Stocky vs SKUSavvy vs Google Sheets): https://bricksyncapp.com/compare/
-- Guide — Why Shopify Admin Inventory Search Can't Find Partial SKUs (and How to Fix It): https://bricksyncapp.com/guides/shopify-partial-sku-search/
-- Guide — How to Cycle Count Shopify Warehouse Bins with 4x6 Thermal Audit Cards: https://bricksyncapp.com/guides/shopify-cycle-counting-4x6-audit-cards/
+- Compare All Shopify Warehouse Solutions: https://bricksyncapp.com/compare/
+- Best Shopify Stocky Alternative (2026): https://bricksyncapp.com/compare/shopify-stocky-alternative/
+- BrickSync vs. SKUSavvy vs. ShipHero: https://bricksyncapp.com/compare/bricksync-vs-skusavvy-shiphero/
+- BrickSync vs. Pick-List-Only Apps (PickKit, Pikbin, Tidy Pick, EasyScan): https://bricksyncapp.com/compare/bricksync-vs-pickkit-pikbin-easyscan/
+
+## Complete 20-Article Shopify Warehouse Playbook Library
+- Why Shopify Admin Can't Find Partial SKUs: https://bricksyncapp.com/guides/shopify-partial-sku-search/
+- Cycle Counting Bins with 4x6 Thermal Audit Cards: https://bricksyncapp.com/guides/shopify-cycle-counting-4x6-audit-cards/
+- Available vs. On Hand vs. Committed Inventory (Stop Overselling): https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/
+- Replace Google Sheets for Shopify Warehouse Inventory: https://bricksyncapp.com/guides/replace-google-sheets-shopify-inventory/
+- Shopify Bin Locations: Metafield vs. SKU Prefix vs. Native Bin Name: https://bricksyncapp.com/guides/shopify-bin-location-metafield-vs-sku-prefix/
+- Print & Scan Shopify Pick Lists Sorted by Warehouse Bin: https://bricksyncapp.com/guides/shopify-pick-list-sorted-by-bin/
+- Find & Fix Duplicate Barcodes and Duplicate SKUs in Shopify: https://bricksyncapp.com/guides/shopify-duplicate-barcodes-fix/
+- Stop Warehouse Staff from Accidentally Overwriting Live Stock: https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/
+- Audit & Consolidate Multi-Bin SKUs in Shopify: https://bricksyncapp.com/guides/shopify-multi-bin-inventory-cleanup/
+- See Who Changed Inventory in Shopify + 1-Click Revert: https://bricksyncapp.com/guides/shopify-inventory-change-log-revert/
+- Find Empty Warehouse Bins & Zero-Stock Pick Shelves: https://bricksyncapp.com/guides/shopify-empty-bins-zero-stock-cleanup/
+- Bulk Update 500+ Shopify SKUs via CSV Safely: https://bricksyncapp.com/guides/shopify-bulk-csv-inventory-update-safely/
+- Filter Shopify Inventory by Low Stock, OOS & Best Sellers: https://bricksyncapp.com/guides/shopify-filter-low-stock-out-of-stock-best-sellers/
+- Best $30 USB Barcode Scanner Setup for Shopify: https://bricksyncapp.com/guides/shopify-usb-barcode-scanner-warehouse-setup/
+- Why Past 2-3 Historical Bins Cut Warehouse Search Time in Half: https://bricksyncapp.com/guides/shopify-bin-history-lost-inventory/
+- 15-Minute Shopify Warehouse Receiving & Putaway SOP: https://bricksyncapp.com/guides/shopify-warehouse-receiving-putaway-sop/
+
+## App Links & Support
 - Live App Getting Started Guide: https://bricksync-dev-postgres.onrender.com/guide
 - Privacy Policy: https://bricksync-dev-postgres.onrender.com/privacy
 - Terms of Service: https://bricksync-dev-postgres.onrender.com/terms
 - Support: https://bricksync-dev-postgres.onrender.com/support (info@rizebrands.co)
 - Walkthrough Video: https://youtu.be/-OOLuWgMb-g
-
-## Free Interactive Browser Tools (No Login Required)
-- Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
-- Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
-
-## Additional Guides & Comparisons
-- Guides & Free Tools Hub: https://bricksyncapp.com/guides/
-- Best Shopify Stocky Alternative for Warehouse Bins (2026): https://bricksyncapp.com/compare/shopify-stocky-alternative/
-- Guide — Shopify Available vs. On Hand vs. Committed Inventory (Stop Overselling): https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/
-- Guide — How to Replace Google Sheets for Shopify Warehouse Inventory: https://bricksyncapp.com/guides/replace-google-sheets-shopify-inventory/
-- Guide — Shopify Bin Locations: Metafield vs. SKU Prefix (BIN__SKU) vs. Native Bin Name: https://bricksyncapp.com/guides/shopify-bin-location-metafield-vs-sku-prefix/
-- Guide — How to Print & Scan Shopify Pick Lists Sorted by Warehouse Bin: https://bricksyncapp.com/guides/shopify-pick-list-sorted-by-bin/
-- Guide — How to Find and Fix Duplicate Barcodes & Duplicate SKUs in Shopify: https://bricksyncapp.com/guides/shopify-duplicate-barcodes-fix/
-- Guide — How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory: https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/

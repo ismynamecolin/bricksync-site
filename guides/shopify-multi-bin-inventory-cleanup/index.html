@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why One SKU Ends Up in Multiple Warehouse Bins (and How to Fix It in Shopify)</title>
+  <meta name="description" content="One core SKU split across multiple Shopify warehouse bins causes mis-picks, phantom stock, and wasted shelf space. Learn how to spot multi-bin SKUs in seconds and consolidate them cleanly." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-multi-bin-inventory-cleanup/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why One SKU Ends Up in Multiple Warehouse Bins (and How to Fix It in Shopify)" />
+  <meta property="og:description" content="Spot core SKUs accidentally split across multiple warehouse bins in Shopify, audit both locations, and consolidate cleanly with full Change Log history." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-multi-bin-inventory-cleanup/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-03-bin-audit.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Audit and Consolidate Multi-Bin SKUs in Shopify",
+        "description": "Find core SKUs split across multiple warehouse bins in Shopify, verify physical counts in each bin, and consolidate cleanly without overselling.",
+        "step": [
+          { "@type": "HowToStep", "name": "Search by core/partial SKU", "text": "Type the core supplier code (such as 114 or 5057) into BrickSync Find Item or Catalog Grid to list every variant and bin tied to that core SKU on one screen." },
+          { "@type": "HowToStep", "name": "Check Reports & Health for bin anomalies", "text": "Open Reports & Health inside BrickSync to automatically surface duplicate bins and SKUs split across multiple shelves." },
+          { "@type": "HowToStep", "name": "Audit both bins with 4x6 thermal audit cards", "text": "Print 4x6 audit cards for each bin (showing past 2-3 historical bins) and verify exact physical On Hand counts before moving stock." },
+          { "@type": "HowToStep", "name": "Consolidate to one primary pick bin with Manager approval", "text": "Update the primary bin and move overflow stock intentionally, logging the bin move in the Master Change Log with 1-click Revert." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Shopify natively track one SKU across multiple physical bins inside the same warehouse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's native Bin name field only stores one text string per variant per Shopify Location. When staff put a restock into a second shelf or duplicate a listing under a different bin prefix, Shopify gives you no warning—causing pickers to think an item is out of stock while 20 units sit in an overflow bin."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Multi-Bin SKU Cleanup</div>
+        <h1>Why One SKU Ends Up in Multiple Warehouse Bins (and How to Audit &amp; Consolidate It in Shopify)</h1>
+        <p class="lead">You receive a restock box, the primary bin is full, so someone drops the overflow onto shelf <code>ZZ9</code>. Two weeks later, pickers mark the item out of stock—while 40 units sit two aisles over.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Multi-bin drift happens when restocks spill into overflow shelves or duplicate listings get assigned different bin prefixes. Use <strong>BrickSync’s instant partial-SKU search</strong> (type the core code like <code>114</code> or <code>5057</code>) + <strong>Reports &amp; Health</strong> to see every bin holding that item on one screen, verify both bins with 4&times;6 audit cards, and consolidate cleanly with full Change Log history.
+        </div>
+
+        <h2>How multi-bin chaos silently breaks Shopify fulfillment</h2>
+        <ul>
+          <li><strong>Duplicate variant/listing bin splits:</strong> A bundle or older product listing still points to bin <code>B2-11</code> while the main listing moved to <code>ZZ9</code>.</li>
+          <li><strong>Unlogged overflow putaway:</strong> New stock arrives during a busy receiving day and gets placed in an open shelf without updating Shopify or recording a bin history note.</li>
+          <li><strong>Native Shopify search hides the split:</strong> Because Shopify’s Inventory page can’t search partial SKUs, searching <code>ZZ9__114</code> never shows you that <code>B2-11__114</code> also exists.</li>
+        </ul>
+
+        <h2>4-step multi-bin audit &amp; consolidation workflow</h2>
+        <ol>
+          <li><strong>Search the core SKU once:</strong> In BrickSync’s <strong>Find Item</strong> or <strong>Catalog Grid</strong>, type only the core code (e.g., <code>114</code> or <code>5057</code>). Every matching variant and bin across your entire store appears side-by-side.</li>
+          <li><strong>Scan Reports &amp; Health:</strong> Check BrickSync’s automated anomaly flags for duplicate bins, zero-stock pick bins, and conflicting SKUs.</li>
+          <li><strong>Audit each bin before moving stock:</strong> Load both bins in <strong>Bin Audit</strong> (or print a <a href="/tools/4x6-audit-card/">4&times;6 thermal audit card</a>) so you confirm physical <code>On Hand</code> units before consolidating.</li>
+          <li><strong>Stage the move into Manager Approval Hold:</strong> Move everything to one primary pick bin (or clearly mark non-pick overflow prefixes like <code>NO-PICK__</code> in Settings) so pick lists always route staff to the right shelf.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-03-bin-audit.png" alt="BrickSync Bin Audit screen verifying every SKU expected in a single warehouse bin" width="1600" height="900" />
+          <figcaption>Pull up any bin in BrickSync Bin Audit to verify every expected SKU and flag misplaced or duplicate-bin items immediately.</figcaption>
+        </figure>
+
+        <p>Related guides: <a href="/guides/shopify-bin-history-lost-inventory/">Why Tracking Past 2–3 Historical Bins Cuts Search Time in Half &rarr;</a> &middot; <a href="/guides/shopify-empty-bins-zero-stock-cleanup/">How to Find Empty Warehouse Bins in Shopify &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img id="lightbox-img" src="" alt="" /></div>
+  <script src="/site.js"></script>
+</body>
+</html>

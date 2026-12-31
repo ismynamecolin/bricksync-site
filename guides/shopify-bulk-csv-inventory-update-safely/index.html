@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Bulk Update 500+ Shopify SKUs via CSV Without Wiping Out Live Stock</title>
+  <meta name="description" content="Avoid Shopify's infamous CSV zero-stock wipeout. Learn why Product CSV vs Inventory CSV resets stock to zero—and how to preview every row diff before touching live Shopify inventory." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-bulk-csv-inventory-update-safely/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Bulk Update 500+ Shopify SKUs via CSV Without Wiping Out Live Stock" />
+  <meta property="og:description" content="Preview every bin and quantity diff across 500 SKUs, catch unmatched SKUs automatically, and never accidentally zero out live Shopify stock." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-bulk-csv-inventory-update-safely/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-01-catalog-grid.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "How to Safely Bulk Update 500+ Shopify SKUs via CSV",
+        "description": "Upload supplier or floor-count CSVs with a row-by-row diff preview, unmatched SKU detection, drift checks, and 1-click Revert.",
+        "step": [
+          { "@type": "HowToStep", "name": "Validate duplicates first", "text": "Check your CSV for duplicate SKUs, duplicate barcodes, and missing bins before importing." },
+          { "@type": "HowToStep", "name": "Never use the Product CSV for live stock counts", "text": "Re-importing a Shopify Product CSV with blank quantity columns can reset live variants to zero. Always use Inventory-scoped updates or BrickSync Bulk CSV Upload." },
+          { "@type": "HowToStep", "name": "Inspect the row-by-row Preview Diff", "text": "In BrickSync Warehouse Pro, click Bulk CSV Upload -> Preview Diff to see exact before -> after bin and quantity changes plus any unmatched SKUs before staging." },
+          { "@type": "HowToStep", "name": "Approve with drift protection & Change Log receipts", "text": "Apply the reviewed batch with pre-write drift checks so live orders arriving mid-upload are never overwritten, backed by 1-click Revert." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did my Shopify CSV import reset my product inventory to zero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify has two different CSVs: the Product CSV and the Inventory CSV. Uploading a Product CSV with blank Variant Inventory Qty cells, mismatched Location names, or missing variant rows frequently resets live stock to zero—with no native Undo button."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Safe Bulk CSV Updates</div>
+        <h1>How to Bulk Update 500+ Shopify SKUs via CSV Without Wiping Out Live Stock</h1>
+        <p class="lead">Every experienced Shopify merchant has a horror story about a CSV upload that accidentally zeroed out 300 variants or scrambled barcodes. Here is the safe, preview-first way to run bulk CSV updates.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Never upload blind CSVs straight into Shopify’s Product CSV importer (blank quantity cells or mismatched Location names reset stock to 0 with no Undo). Use a <strong>Preview-Diff CSV workflow</strong> like <strong>BrickSync’s 500-SKU Bulk CSV Upload</strong>, which shows every exact <code>before &rarr; after</code> bin and quantity change, flags unmatched SKUs before staging, enforces pre-write drift protection, and records 1-click Revert receipts.
+        </div>
+
+        <h2>The 4 silent CSV killers in native Shopify</h2>
+        <ul>
+          <li><strong>Product CSV vs. Inventory CSV confusion:</strong> Re-importing a Product CSV to fix titles or bins with blank quantity cells wipes out live stock.</li>
+          <li><strong>Excel mangling barcodes &amp; leading zeros:</strong> Opening a CSV in Excel strips leading zeros (<code>008123...</code>) and converts long barcodes into scientific notation.</li>
+          <li><strong>Unmatched SKUs failing silently:</strong> A typo in 12 supplier SKUs gets ignored or creates broken duplicate rows.</li>
+          <li><strong>No Undo button:</strong> Once Shopify’s native CSV job finishes, there is zero 1-click rollback.</li>
+        </ul>
+
+        <h2>Safe 4-step bulk CSV checklist</h2>
+        <ol>
+          <li><strong>Pre-check your CSV in-browser:</strong> Run it through our <a href="/tools/sku-bin-formatter/">Free Shopify SKU/Bin &amp; Duplicate-Barcode Checker</a> to catch duplicate barcodes/SKUs before uploading.</li>
+          <li><strong>Upload up to 500 SKUs in BrickSync Catalog Grid &rarr; Bulk CSV Upload:</strong> Download the clean template or paste your supplier/floor-count rows.</li>
+          <li><strong>Inspect the Preview Diff table:</strong> Review exact <code>Old Bin &rarr; New Bin</code>, <code>Old Stock &rarr; New Stock</code>, and any unmatched SKUs highlighted clearly before a single row is staged.</li>
+          <li><strong>Approve &amp; apply with drift protection:</strong> BrickSync verifies live Shopify stock right before writing and logs every row in the <strong>Master Change Log with 1-click Revert</strong>.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-01-catalog-grid.png" alt="BrickSync 500-SKU Catalog Grid with Bulk CSV Upload diff preview" width="1600" height="900" />
+          <figcaption>Stage 500-SKU bulk CSV bin and count updates with row-by-row diff previews inside BrickSync’s Catalog Grid.</figcaption>
+        </figure>
+
+        <p>Try it free right now: <a href="/tools/sku-bin-formatter/">Free Shopify CSV Duplicate-Barcode &amp; Bin Formatter &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot"><img id="lightbox-img" src="" alt="" /></div>
+  <script src="/site.js"></script>
+</body>
+</html>

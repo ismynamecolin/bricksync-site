@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Where Did That SKU Go? Why Tracking Past 2–3 Historical Bins Cuts Search Time in Half</title>
+  <meta name="description" content="Half of 'missing' warehouse inventory isn't stolen—it's sitting in the bin it lived in last month. Learn why tracking past 2-3 historical bins in Shopify saves hours every week." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-bin-history-lost-inventory/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why Tracking Past 2–3 Historical Bins Cuts Warehouse Search Time in Half" />
+  <meta property="og:description" content="How BrickSync records every bin move and prints past 2-3 historical bins right on item lookups and 4x6 thermal audit cards." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-bin-history-lost-inventory/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-02-change-log.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Where Did That SKU Go? Why Tracking Past 2–3 Historical Bins Cuts Warehouse Search Time in Half",
+        "author": { "@type": "Person", "name": "Colin Stuckert" },
+        "publisher": { "@type": "Organization", "name": "Rize Brands", "url": "https://bricksyncapp.com/" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "mainEntityOfPage": "https://bricksyncapp.com/guides/shopify-bin-history-lost-inventory/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Shopify remember which warehouse bin a product used to be in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Shopify's native Bin name field and SKU field only store the current value—overwriting a bin erases all memory of where the item used to live. BrickSync Warehouse Inventory logs every bin move chronologically and displays the past 2-3 historical bins right on item lookups and 4x6 thermal audit cards."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Historical Bin Tracking</div>
+        <h1>Where Did That SKU Go? Why Tracking Past 2–3 Historical Bins Cuts Warehouse Search Time in Half</h1>
+        <p class="lead">When a picker walks up to bin <code>ZZ9</code> and the shelf is empty, the item usually isn’t lost or stolen—someone moved half the stock back to last month’s bin, or the restock went to the old shelf out of habit.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Native Shopify only stores a SKU’s <em>current</em> bin—every time you update a shelf location, the old bin disappears forever. <strong>BrickSync Warehouse Inventory</strong> automatically logs every bin move in Postgres and displays each SKU’s <strong>past 2–3 historical bins</strong> directly on <strong>Find Item</strong> lookups and printable <strong>4&times;6 thermal audit cards</strong>, letting staff find misplaced stock in 10 seconds instead of writing it off.
+        </div>
+
+        <h2>The 3 ways “missing” stock ends up in an old bin</h2>
+        <ul>
+          <li><strong>Habit putaway during receiving:</strong> A veteran packer remembers SKU <code>114</code> living in <code>A4-02</code> for two years and drops the new case there—even though it was moved to <code>ZZ9</code> last Tuesday.</li>
+          <li><strong>Half-completed bin moves:</strong> Staff update the bin in Shopify before physically carrying the second tote over, leaving stock split across the old and new bins.</li>
+          <li><strong>Customer returns &amp; cancelled-order restocks:</strong> Returned units get tossed into a familiar old shelf without scanning the current location.</li>
+        </ul>
+
+        <h2>How BrickSync puts bin history right in the picker’s hand</h2>
+        <p>Every time a SKU’s bin changes in BrickSync, the old bin is saved permanently to that SKU’s timeline:</p>
+        <ul>
+          <li><strong>1-Click History on Find Item:</strong> Search any partial SKU (like <code>114</code>) and click <strong>History</strong> to see the exact chain of past bins (<code>A4-02 &rarr; B2-11 &rarr; ZZ9</code>) with dates and staff attribution.</li>
+          <li><strong>Printed right on 4&times;6 Thermal Audit Cards:</strong> Whenever you print a 4&times;6 audit sheet for a missing item, BrickSync prints its past 2–3 bins right under the header—so the floor auditor checks those exact shelves first before zeroing stock out.</li>
+        </ul>
+
+        <p>Try the exact card format right now on your shipping printer with our <a href="/tools/4x6-audit-card/">Free 4&times;6 Thermal Bin Audit Card Generator &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>
