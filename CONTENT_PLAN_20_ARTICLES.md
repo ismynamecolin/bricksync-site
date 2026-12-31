@@ -2,25 +2,23 @@
 
 Mirrored tracker for daily check-ins and systematic publishing.
 
-## Published / Live
+## Published / Live (10 / 20)
 1. `[LIVE]` `/guides/shopify-partial-sku-search/` — Why Shopify Admin Inventory Search Can't Find Partial SKUs (and How to Fix It)
 2. `[LIVE]` `/guides/shopify-cycle-counting-4x6-audit-cards/` — How to Cycle Count Shopify Warehouse Bins with 4x6 Thermal Audit Cards
 3. `[LIVE]` `/story/` — Why We Built BrickSync After Shopify Search, Google Sheets, and Phantom Stock Broke Our Fulfillment
 4. `[LIVE]` `/guides/shopify-available-vs-on-hand-committed/` — Shopify Available vs. On Hand vs. Committed Inventory: How to Stop Overselling During Floor Counts
 5. `[LIVE]` `/guides/replace-google-sheets-shopify-inventory/` — How to Replace Google Sheets for Shopify Warehouse Inventory Without Losing Speed
 6. `[LIVE]` `/compare/shopify-stocky-alternative/` — Best Shopify Stocky Alternative for Warehouse Bins, Pick Lists & Cycle Counts (2026)
+7. `[LIVE]` `/guides/shopify-bin-location-metafield-vs-sku-prefix/` — Shopify Bin Locations: Metafield vs. SKU Prefix vs. Native Bin Name
+8. `[LIVE]` `/guides/shopify-pick-list-sorted-by-bin/` — How to Print & Scan Shopify Pick Lists Sorted by Warehouse Bin
+9. `[LIVE]` `/guides/shopify-duplicate-barcodes-fix/` — How to Find and Fix Duplicate Barcodes and Duplicate SKUs in Shopify
+10. `[LIVE]` `/guides/shopify-staff-inventory-permissions-approval/` — How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory
 
 ## Free Interactive Tools (Published)
 - `[LIVE]` `/tools/4x6-audit-card/` — Free Printable 4x6 Thermal Bin Audit Card Generator
 - `[LIVE]` `/tools/sku-bin-formatter/` — Free Shopify SKU/Bin Formatter & Duplicate-Barcode Checker
 
-## Queued Next (Batch 2 — Articles 7-10)
-7. `[TODO]` `/guides/shopify-bin-location-metafield-vs-sku-prefix/` — Shopify Bin Locations: Metafield vs. SKU Prefix vs. Native Bin Name
-8. `[TODO]` `/guides/shopify-pick-list-sorted-by-bin/` — How to Print & Scan Shopify Pick Lists Sorted by Warehouse Bin
-9. `[TODO]` `/guides/shopify-duplicate-barcodes-fix/` — How to Find and Fix Duplicate Barcodes and Duplicate SKUs in Shopify
-10. `[TODO]` `/guides/shopify-staff-inventory-permissions-approval/` — How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory
-
-## Queued (Batch 3 — Articles 11-14)
+## Queued Next (Batch 3 — Articles 11-14)
 11. `[TODO]` `/guides/shopify-multi-bin-inventory-cleanup/` — Why One SKU Ends Up in Multiple Warehouse Bins (and How to Consolidate It in Shopify)
 12. `[TODO]` `/guides/shopify-inventory-change-log-revert/` — How to See Who Changed Inventory in Shopify (and Undo Bad Stock Edits in 1 Click)
 13. `[TODO]` `/guides/shopify-empty-bins-zero-stock-cleanup/` — How to Find Empty Warehouse Bins & Zero-Stock SKUs Clogging Your Pick Shelves

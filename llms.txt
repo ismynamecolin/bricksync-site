@@ -43,3 +43,7 @@
 - Best Shopify Stocky Alternative for Warehouse Bins (2026): https://bricksyncapp.com/compare/shopify-stocky-alternative/
 - Guide — Shopify Available vs. On Hand vs. Committed Inventory (Stop Overselling): https://bricksyncapp.com/guides/shopify-available-vs-on-hand-committed/
 - Guide — How to Replace Google Sheets for Shopify Warehouse Inventory: https://bricksyncapp.com/guides/replace-google-sheets-shopify-inventory/
+- Guide — Shopify Bin Locations: Metafield vs. SKU Prefix (BIN__SKU) vs. Native Bin Name: https://bricksyncapp.com/guides/shopify-bin-location-metafield-vs-sku-prefix/
+- Guide — How to Print & Scan Shopify Pick Lists Sorted by Warehouse Bin: https://bricksyncapp.com/guides/shopify-pick-list-sorted-by-bin/
+- Guide — How to Find and Fix Duplicate Barcodes & Duplicate SKUs in Shopify: https://bricksyncapp.com/guides/shopify-duplicate-barcodes-fix/
+- Guide — How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory: https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/

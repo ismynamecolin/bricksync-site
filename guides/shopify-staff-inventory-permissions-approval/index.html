@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#007a5c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory</title>
+  <meta name="description" content="Give warehouse staff full speed for receiving, cycle counts, and bin moves without letting typos overwrite live Shopify stock. Use locked live columns, Manager Approval Holds, drift checks, and 1-click Revert." />
+  <link rel="canonical" href="https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/" />
+  <link rel="icon" type="image/png" href="/assets/bricksync-app-icon-1200x1200.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory" />
+  <meta property="og:description" content="Lock live stock columns, hold staff counts for Manager approval, block stale drift, and undo mistakes in 1 click inside Shopify Admin." />
+  <meta property="og:url" content="https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/" />
+  <meta property="og:image" content="https://bricksyncapp.com/assets/bricksync-02-change-log.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory",
+        "author": { "@type": "Person", "name": "Colin Stuckert" },
+        "publisher": { "@type": "Organization", "name": "Rize Brands", "url": "https://bricksyncapp.com/" },
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "mainEntityOfPage": "https://bricksyncapp.com/guides/shopify-staff-inventory-permissions-approval/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Shopify have a built-in approval workflow before staff inventory edits go live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Shopify's native staff permissions are all-or-nothing: a staff account either has permission to overwrite live inventory numbers immediately or cannot edit inventory at all. BrickSync Warehouse Inventory adds Staff vs. Manager roles, an optional Manager Approval Hold queue, pre-write drift protection, and a Master Change Log with 1-click Revert."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I undo an accidental bulk inventory change in Shopify?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shopify's native admin has no 1-click undo for inventory edits or CSV overwrites. BrickSync records an immutable before/after receipt in Postgres for every live write and lets managers reverse any change with 1-click Revert directly from the Master Change Log."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="30" height="30" />
+        <span>BrickSync</span>
+      </a>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/problems/">Problems</a>
+        <a href="/compare/">Compare</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/story/">Story</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-demo-link" href="https://youtu.be/-OOLuWgMb-g" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+        <a class="btn btn-primary" href="/#get-started">Install Free</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="prose-container">
+        <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides &amp; Free Tools</a> / Staff Inventory Guardrails</div>
+        <h1>How to Stop Warehouse Staff from Accidentally Overwriting Live Shopify Inventory</h1>
+        <p class="lead">Shopify’s native permissions are all-or-nothing: either floor staff can overwrite live stock with a single typo, or they can’t help count inventory at all. Here is how to delegate floor work safely.</p>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="prose-container">
+        <div class="tldr-box">
+          <strong>Direct Answer:</strong> Put 4 guardrails between floor staff and live Shopify inventory: (1) lock live <code>Available / On Hand / Committed</code> columns read-only beside separate <code>+ Add / - Deduct / Set Total</code> inputs, (2) turn on <strong>Manager Approval Hold</strong> so floor counts queue for review instead of writing live, (3) run <strong>pre-write drift checks</strong> before applying changes, and (4) keep an immutable <strong>Master Change Log with 1-click Revert</strong>.
+        </div>
+
+        <h2>Why good teams still make costly Shopify stock mistakes</h2>
+        <p>When a warehouse gets busy—receiving boxes, moving shelves, packing rush orders—most inventory disasters aren’t malice. They’re UI traps:</p>
+        <ul>
+          <li>Typing a barcode scan into the quantity box by accident (suddenly you have <code>812345</code> units of a SKU in stock).</li>
+          <li>Typing a physical count into <strong>Available</strong> instead of <strong>On Hand</strong> and overselling committed orders.</li>
+          <li>Importing a CSV that worked last Tuesday and wiping out today’s live counts—with zero Undo button in Shopify Admin.</li>
+          <li>Zero visibility into <em>who</em> moved a SKU out of bin <code>ZZ9</code> or <em>why</em> a quantity dropped to zero.</li>
+        </ul>
+
+        <h2>How BrickSync’s 4-layer safety system works</h2>
+        <ol>
+          <li><strong>Locked Live Stock Columns:</strong> In BrickSync’s 500-SKU Catalog Grid, live Shopify counts are never editable in-place. Staff enter explicit deltas (<code>+ Add</code>, <code>- Deduct</code>), a <code>Set New Total</code>, or a <code>New Bin</code> in a distinct edit zone and review a pending-changes bar before staging.</li>
+          <li><strong>Staff vs. Manager Roles &amp; Approval Hold:</strong> Floor staff can search partial SKUs, run Bin Audits, scan Receiving batches, and queue drafts—while Managers review, dry-run verify, and click <strong>Approve &amp; Apply Live</strong>.</li>
+          <li><strong>Pre-Write Drift Protection:</strong> Before writing a single unit to Shopify, BrickSync re-reads live Shopify stock. If an order came in while a batch was sitting in review, BrickSync flags the drift instead of silently overwriting it.</li>
+          <li><strong>Master Change Log &amp; 1-Click Revert:</strong> Every bin move, stock update, dry-run check, and live write is saved chronologically with actor attribution, exact <code>before &rarr; after</code> values, CSV export, and <strong>1-click Revert</strong>.</li>
+        </ol>
+
+        <figure class="figure-shot">
+          <img class="zoomable" src="/assets/bricksync-02-change-log.png" alt="BrickSync Master Change Log showing chronological diffs and 1-click Revert" width="1600" height="900" />
+          <figcaption>Every staff and manager inventory action is captured in one searchable Master Change Log with 1-click Revert.</figcaption>
+        </figure>
+
+        <p>Keep reading: <a href="/guides/shopify-available-vs-on-hand-committed/">Available vs. On Hand vs. Committed Explained &rarr;</a> &middot; <a href="/faq/">All 25 Shopify Warehouse Q&amp;As &rarr;</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/">
+            <img src="/assets/bricksync-app-icon-1200x1200.png" alt="BrickSync icon" width="28" height="28" />
+            <span>BrickSync</span>
+          </a>
+          <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;max-width:280px;">
+            Native Shopify Admin bin grid, partial SKU search, pick lists, 4&times;6 audits &amp; Change Log.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/problems/">Problems &amp; Solutions</a></li>
+            <li><a href="/#features">Screenshots</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/compare/">Compare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/guides/">Guides &amp; Free Tools</a></li>
+            <li><a href="/tools/4x6-audit-card/">Free 4&times;6 Audit Card</a></li>
+            <li><a href="/tools/sku-bin-formatter/">Free SKU/Bin Checker</a></li>
+            <li><a href="/faq/">25-Question FAQ</a></li>
+            <li><a href="/story/">Founder Story</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>App &amp; Legal</h4>
+          <ul>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/support" target="_blank" rel="noopener noreferrer">Support</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+            <li><a href="https://bricksync-dev-postgres.onrender.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Rize Brands &middot; BrickSync</span>
+        <span><a href="/llms.txt">llms.txt</a> &middot; <a href="mailto:info@rizebrands.co">info@rizebrands.co</a></span>
+      </div>
+    </div>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+  <script src="/site.js"></script>
+</body>
+</html>
