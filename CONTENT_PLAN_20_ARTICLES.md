@@ -24,13 +24,16 @@
 19. `[LIVE]` `/compare/bricksync-vs-pickkit-pikbin-easyscan/` — BrickSync vs. Pick-List-Only Shopify Apps (PickKit, Pikbin, Tidy Pick, EasyScan)
 20. `[LIVE]` `/guides/shopify-warehouse-receiving-putaway-sop/` — The 15-Minute Shopify Warehouse Receiving & Putaway SOP
 
-## Free Interactive Browser Tools (3 / 3 Live)
+## Free Interactive Browser Tools (4 / 4 Live) + AI Knowledge Base
+- `[LIVE]` `/tools/` — Free Shopify Warehouse Tools Hub
+- `[LIVE]` `/tools/pick-list-generator/` — Free Shopify Bin-Sorted Pick List Generator (CSV to Natural Aisle Order)
 - `[LIVE]` `/tools/4x6-audit-card/` — Free Printable 4x6 Thermal Bin Audit Card Generator
 - `[LIVE]` `/tools/sku-bin-formatter/` — Free Shopify SKU/Bin Formatter & Duplicate-Barcode Checker
 - `[LIVE]` `/tools/oversell-cost-calculator/` — Free Shopify Oversell & Phantom Stock Cost Calculator
+- `[LIVE]` `/llms-full.txt` — Complete Machine-Readable AI Knowledge Base (25 Q&As + Comparison Matrix + All 20 Guides)
 
 ## Next Distribution Moves (Post-20-Article Launch)
 - `[DONE]` Submitted `https://bricksyncapp.com/sitemap.xml` to Google Search Console & Bing Webmaster Tools
-- Share the 3 free browser tools in value-first replies on `r/shopify` and `community.shopify.com`
+- Share the 4 free browser tools in value-first replies on `r/shopify` and `community.shopify.com`
 - Once Shopify approves Ref #165768: merge `feat/post-approval-polish` Draft PR, install on Brick Bros as Customer #1, and swap CTAs on `bricksyncapp.com` to live Shopify App Store install URL
 - *(Standing rule: do not suggest YouTube description/timestamp edits.)*

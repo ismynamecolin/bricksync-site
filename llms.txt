@@ -20,7 +20,12 @@
 - Starter ($29/month or $290/year, 14-day free trial): Up to 2,500 SKUs, 500-SKU Catalog Grid, real-time Shopify webhooks, bin-sorted Pick Lists, Bin Audit Checklist, and 4x6 thermal audit cards.
 - Warehouse Pro ($59/month or $590/year, 14-day free trial): Unlimited SKUs, 500-SKU Bulk CSV Upload with diff preview, Staff vs. Manager roles, Master Change Log, 1-click Revert, and Bin Health & Velocity reports.
 
+## Full Machine-Readable Reference
+- Complete AI Knowledge Base (25 Q&As + comparison matrix + full specs): https://bricksyncapp.com/llms-full.txt
+
 ## Free Interactive Browser Tools (No Login Required)
+- All Free Tools Hub: https://bricksyncapp.com/tools/
+- Free Shopify Bin-Sorted Pick List Generator (CSV to Natural Aisle Order): https://bricksyncapp.com/tools/pick-list-generator/
 - Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
 - Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
 - Free Shopify Oversell & Phantom Stock Cost Calculator: https://bricksyncapp.com/tools/oversell-cost-calculator/
