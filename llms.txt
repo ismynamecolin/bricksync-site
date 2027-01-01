@@ -64,6 +64,7 @@
 - 15-Minute Shopify Warehouse Receiving & Putaway SOP: https://bricksyncapp.com/guides/shopify-warehouse-receiving-putaway-sop/
 
 ## App Links & Support
+- Shopify App Store Install Listing: https://apps.shopify.com/bricksync
 - Live App Getting Started Guide: https://bricksync-dev-postgres.onrender.com/guide
 - Privacy Policy: https://bricksync-dev-postgres.onrender.com/privacy
 - Terms of Service: https://bricksync-dev-postgres.onrender.com/terms
