@@ -24,11 +24,13 @@
 19. `[LIVE]` `/compare/bricksync-vs-pickkit-pikbin-easyscan/` — BrickSync vs. Pick-List-Only Shopify Apps (PickKit, Pikbin, Tidy Pick, EasyScan)
 20. `[LIVE]` `/guides/shopify-warehouse-receiving-putaway-sop/` — The 15-Minute Shopify Warehouse Receiving & Putaway SOP
 
-## Free Interactive Browser Tools (5 / 5 Live) + Live Sandbox + AI Knowledge Base
+## Free Interactive Browser Tools (6 / 6 Live) + Case Study + Live Sandbox + AI Knowledge Base
 - `[LIVE]` `/demo/` — Interactive 15-Second Live BrickSync Sandbox (Partial SKU Search, Bin Audit, Pick List, 1-Click Revert)
-- `[LIVE]` `/tools/` — Free Shopify Warehouse Tools Hub
+- `[LIVE]` `/case-study/brick-bros/` — Customer #1 Case Study: How Brick Bros Replaced Google Sheets & Stopped Phantom Stock
+- `[LIVE]` `/tools/` — Free Shopify Warehouse Tools Hub (6 Tools)
 - `[LIVE]` `/tools/pick-list-generator/` — Free Shopify Bin-Sorted Pick List Generator (CSV to Natural Aisle Order)
-- `[LIVE]` `/tools/bin-barcode-labels/` — Free Warehouse Bin & SKU Code128 Barcode Label Generator (Rollo / Zebra / Dymo)
+- `[LIVE]` `/tools/bin-barcode-labels/` — Free Warehouse Bin & SKU Code128 Barcode Label Generator (Rollo / Zebra / Dymo + Shopify CSV Upload)
+- `[LIVE]` `/tools/cycle-count-planner/` — Free Shopify ABC Cycle-Count Schedule Planner (4-Week Floor Calendar)
 - `[LIVE]` `/tools/4x6-audit-card/` — Free Printable 4x6 Thermal Bin Audit Card Generator
 - `[LIVE]` `/tools/sku-bin-formatter/` — Free Shopify SKU/Bin Formatter & Duplicate-Barcode Checker
 - `[LIVE]` `/tools/oversell-cost-calculator/` — Free Shopify Oversell & Phantom Stock Cost Calculator

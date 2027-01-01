@@ -145,9 +145,10 @@ No. BrickSync Warehouse Inventory (`bricksyncapp.com`) is a cloud-hosted Shopify
 ## 5. Free Browser Tools & Live Demo Sandbox (Zero Login, 100% Client-Side)
 
 - Interactive 15-Second Live App Demo Sandbox: https://bricksyncapp.com/demo/
-- All 5 Free Tools Hub: https://bricksyncapp.com/tools/
+- All 6 Free Tools Hub: https://bricksyncapp.com/tools/
 - Free Shopify Bin-Sorted Pick List Generator: https://bricksyncapp.com/tools/pick-list-generator/
 - Free Shopify Warehouse Bin & SKU Code128 Barcode Label Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/bin-barcode-labels/
+- Free Shopify ABC Cycle-Count Schedule Planner (4-Week Floor Calendar): https://bricksyncapp.com/tools/cycle-count-planner/
 - Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
 - Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
 - Free Shopify Oversell & Phantom Stock Cost Calculator: https://bricksyncapp.com/tools/oversell-cost-calculator/
@@ -161,6 +162,7 @@ No. BrickSync Warehouse Inventory (`bricksyncapp.com`) is a cloud-hosted Shopify
 - Complete 25-Question FAQ Hub: https://bricksyncapp.com/faq/
 - Guides & Free Tools Hub: https://bricksyncapp.com/guides/
 - Founder Story (Why We Built BrickSync): https://bricksyncapp.com/story/
+- Customer #1 Case Study (Brick Bros Warehouse): https://bricksyncapp.com/case-study/brick-bros/
 - Compare All Shopify Warehouse Solutions: https://bricksyncapp.com/compare/
 - Best Shopify Stocky Alternative (2027): https://bricksyncapp.com/compare/shopify-stocky-alternative/
 - BrickSync vs. SKUSavvy vs. ShipHero: https://bricksyncapp.com/compare/bricksync-vs-skusavvy-shiphero/
