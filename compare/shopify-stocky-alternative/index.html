@@ -80,8 +80,16 @@
     <article class="article-body">
       <div class="prose-container">
         <div class="tldr-box">
-          <strong>Direct Verdict:</strong> Keep <strong>Stocky</strong> (or a dedicated PO/forecasting app) if your main need is retail POS purchase orders. Switch to <strong>BrickSync Warehouse Inventory</strong> if your pain is physical warehouse execution: finding partial SKUs fast, tracking bin locations without renaming SKUs, picking open orders in bin order, printing 4&times;6 thermal audit cards, and stopping staff from accidentally overwriting live stock.
+          <strong>2027 Update (Stocky Sunset — March 1, 2027):</strong> With Shopify retiring Stocky after <strong>March 1, 2027</strong>, split your replacement into what you actually used Stocky for. If you mainly need supplier POs &amp; demand forecasting, pick a PO/forecasting app. If you need <strong>physical warehouse execution</strong> — partial-SKU search, a 500-SKU live bin grid, bin-sorted pick lists, barcode stocktakes, 4&times;6 thermal audit cards, and a permanent <strong>Master Change Log</strong> that doesn't disappear after Shopify's 180-day per-product history limit — switch to <strong>BrickSync Warehouse Inventory</strong> inside Shopify Admin.
         </div>
+
+        <h2>4-step Stocky pre-migration checklist (before March 1, 2027)</h2>
+        <ol>
+          <li><strong>Export your Stocky adjustment &amp; supplier history now:</strong> Shopify's native per-product inventory history only retains the last 180 days, so archive your full Stocky CSV exports before cutoff.</li>
+          <li><strong>Audit barcodes and duplicate SKUs before importing:</strong> Stocky never required unique barcodes, and opening exports in Excel silently turns leading-zero UPCs into scientific notation (<code>7.51E+11</code>). Run your product CSV locally in our <a href="/tools/sku-bin-formatter/">Free Browser SKU &amp; Duplicate-Barcode Checker</a> (zero upload).</li>
+          <li><strong>Choose your bin mode without renaming SKUs:</strong> Keep your existing SKUs 100% untouched using BrickSync's <code>bricksync.bin_location</code> metafield mode, or keep your existing <code>BIN__SKU</code> prefixes.</li>
+          <li><strong>Test the live floor workflow in 15 seconds:</strong> Try partial-SKU search, Bin Audit, natural bin-sorted Pick Lists, and 1-Click Revert in our <a href="/demo/">interactive browser sandbox</a> before connecting your store.</li>
+        </ol>
 
         <h2>Stocky vs. BrickSync Warehouse Inventory</h2>
         <div class="table-wrap" style="margin:20px 0 32px;">
@@ -89,7 +97,7 @@
             <thead>
               <tr>
                 <th>Warehouse Workflow</th>
-                <th>Shopify Stocky</th>
+                <th>Shopify Stocky (Retiring Mar 2027)</th>
                 <th class="col-bricksync">BrickSync Warehouse Inventory</th>
               </tr>
             </thead>
@@ -120,9 +128,9 @@
                 <td class="col-bricksync">Yes (Rollo / Zebra ready)</td>
               </tr>
               <tr>
-                <td>Manager Approval Hold + 1-Click Revert Change Log</td>
-                <td>No</td>
-                <td class="col-bricksync">Yes (Immutable audit receipts)</td>
+                <td>Permanent Adjustment Log + 1-Click Revert</td>
+                <td>Retiring (native Shopify caps per-SKU history at 180d)</td>
+                <td class="col-bricksync">Yes (Master Change Log + CSV export + 1-Click Revert)</td>
               </tr>
               <tr>
                 <td>Duplicate Barcode &amp; Empty-Bin Health Reports</td>
@@ -149,6 +157,17 @@
           <img class="zoomable" src="/assets/bricksync-04-pick-list.png" alt="BrickSync bin-sorted Open Order Pick List" width="1600" height="900" />
           <figcaption>BrickSync groups open unfulfilled Shopify orders in natural warehouse bin order with scan-to-pick verification.</figcaption>
         </figure>
+
+        <div class="cta-band" style="margin:28px 0;">
+          <div>
+            <h2>Migrating off Stocky before March 1, 2027?</h2>
+            <p>Check your catalog CSV locally for duplicate barcodes or click through our 15-second live sandbox — zero signup required.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="btn btn-primary" href="/demo/">Try 15-Second Live Demo</a>
+            <a class="btn btn-secondary" href="/tools/sku-bin-formatter/">Free Barcode CSV Audit</a>
+          </div>
+        </div>
 
         <p>See also: <a href="/compare/">Full WMS &amp; App Comparison Matrix &rarr;</a> &middot; <a href="/faq/">All 25 Shopify Warehouse Q&amp;As &rarr;</a></p>
       </div>
