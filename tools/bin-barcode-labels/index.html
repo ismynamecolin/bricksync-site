@@ -220,6 +220,31 @@
               <button type="button" id="btn-gen-range" class="btn btn-secondary" style="padding:7px 12px; font-size:12.5px;">+ Populate Bin Range</button>
             </div>
 
+            <div class="range-box" style="background:#f0fdf4; border-color:#a7f3d0;">
+              <div class="range-title">Import Shopify Product CSV (<code>products_export.csv</code>)</div>
+              <div class="row-2" style="margin-bottom:8px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="shopify-csv-file">Upload Shopify CSV (Local Only)</label>
+                  <input id="shopify-csv-file" type="file" accept=".csv,text/csv" style="padding:6px; font-size:12px;" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="csv-code-source">Encode as Code128</label>
+                  <select id="csv-code-source">
+                    <option value="barcode-or-sku" selected>Variant Barcode (fallback SKU)</option>
+                    <option value="sku">Variant SKU</option>
+                    <option value="bin-prefix">Unique Bin Prefixes (before __)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-2" style="align-items:end;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="csv-filter-text">Filter by Bin, SKU, Title, or Tag</label>
+                  <input id="csv-filter-text" type="text" placeholder="Optional e.g. A2, 5057, or rack-1" />
+                </div>
+                <div id="csv-import-status" style="font-size:12px; color:#065f46; font-weight:600; padding-bottom:6px;">Drop a Shopify Products CSV to auto-fill labels.</div>
+              </div>
+            </div>
+
             <div class="field">
               <label for="lbl-input">Codes List (One per line: <code>CODE, Title/Note, Copies</code>)</label>
               <textarea id="lbl-input" spellcheck="false"></textarea>
@@ -484,6 +509,113 @@
         inputEl.value = lines.join('\n');
         renderLabels();
       });
+
+      // Shopify Products CSV local import + filter
+      let importedRows = [];
+      const csvFileEl = document.getElementById('shopify-csv-file');
+      const csvSourceEl = document.getElementById('csv-code-source');
+      const csvFilterEl = document.getElementById('csv-filter-text');
+      const csvStatusEl = document.getElementById('csv-import-status');
+
+      function parseCsvRows(text) {
+        const rows = [];
+        let row = [];
+        let cur = '';
+        let inQuotes = false;
+        const s = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (inQuotes) {
+            if (ch === '"' && s[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { cur += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ',') { row.push(cur.trim()); cur = ''; }
+            else if (ch === '\n') { row.push(cur.trim()); if (row.some(Boolean)) rows.push(row); row = []; cur = ''; }
+            else { cur += ch; }
+          }
+        }
+        if (cur.length || row.length) {
+          row.push(cur.trim());
+          if (row.some(Boolean)) rows.push(row);
+        }
+        return rows;
+      }
+
+      function applyImportedCsv() {
+        if (!importedRows.length) return;
+        const mode = csvSourceEl.value;
+        const q = (csvFilterEl.value || '').trim().toLowerCase();
+        const filtered = importedRows.filter((r) => {
+          if (!q) return true;
+          return (r.sku + ' ' + r.barcode + ' ' + r.title + ' ' + r.tags + ' ' + r.bin).toLowerCase().includes(q);
+        });
+        const lines = [];
+        if (mode === 'bin-prefix') {
+          const seenBins = new Set();
+          filtered.forEach((r) => {
+            const b = (r.bin || (r.sku.includes('__') ? r.sku.split('__')[0] : '')).trim().toUpperCase();
+            if (b && !seenBins.has(b)) {
+              seenBins.add(b);
+              lines.push(b + ',Warehouse Bin ' + b + ',1');
+            }
+          });
+        } else {
+          filtered.slice(0, 120).forEach((r) => {
+            const code = mode === 'sku' ? (r.sku || r.barcode) : (r.barcode || r.sku);
+            if (!code) return;
+            const note = [r.bin ? ('Bin ' + r.bin) : '', r.sku && r.sku !== code ? r.sku : '', r.title].filter(Boolean).join(' · ').replace(/,/g, ' ');
+            lines.push(code + ',' + note.slice(0, 64) + ',1');
+          });
+        }
+        inputEl.value = lines.join('\n');
+        csvStatusEl.textContent = 'Loaded ' + importedRows.length + ' CSV rows → ' + lines.length + ' label(s)' + (filtered.length > 120 && mode !== 'bin-prefix' ? ' (capped at 120/batch)' : '') + '.';
+        renderLabels();
+      }
+
+      csvFileEl.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const parsed = parseCsvRows(reader.result);
+          if (parsed.length < 2) {
+            csvStatusEl.textContent = 'CSV appears empty or missing header row.';
+            return;
+          }
+          const headers = parsed[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim());
+          const col = (names) => headers.findIndex((h) => names.some((n) => h === n || h.includes(n)));
+          const iSku = col(['variant sku', 'sku']);
+          const iBc = col(['variant barcode', 'barcode', 'upc', 'gtin']);
+          const iTitle = col(['title', 'name', 'product']);
+          const iOpt = col(['option1 value', 'variant']);
+          const iTags = col(['tags', 'tag']);
+          const iBin = col(['bin name', 'bin location', 'bin']);
+          let lastTitle = '';
+          let lastTags = '';
+          importedRows = [];
+          for (let i = 1; i < parsed.length; i++) {
+            const r = parsed[i];
+            const titleRaw = iTitle >= 0 ? (r[iTitle] || '') : '';
+            const tagsRaw = iTags >= 0 ? (r[iTags] || '') : '';
+            if (titleRaw) lastTitle = titleRaw;
+            if (tagsRaw) lastTags = tagsRaw;
+            const sku = iSku >= 0 ? (r[iSku] || '').trim() : '';
+            const barcode = iBc >= 0 ? (r[iBc] || '').trim().replace(/^'/, '') : '';
+            const opt = iOpt >= 0 ? (r[iOpt] || '').trim() : '';
+            const binExplicit = iBin >= 0 ? (r[iBin] || '').trim() : '';
+            const bin = binExplicit || (sku.includes('__') ? sku.split('__')[0].trim() : '');
+            if (!sku && !barcode) continue;
+            const fullTitle = opt && opt !== 'Default Title' ? (lastTitle + ' — ' + opt) : lastTitle;
+            importedRows.push({ sku, barcode, title: fullTitle, tags: lastTags, bin });
+          }
+          applyImportedCsv();
+        };
+        reader.readAsText(f);
+      });
+      csvSourceEl.addEventListener('change', applyImportedCsv);
+      csvFilterEl.addEventListener('input', applyImportedCsv);
 
       document.getElementById('btn-render').addEventListener('click', renderLabels);
       layoutEl.addEventListener('change', renderLabels);
