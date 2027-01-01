@@ -23,9 +23,11 @@
 ## Full Machine-Readable Reference
 - Complete AI Knowledge Base (25 Q&As + comparison matrix + full specs): https://bricksyncapp.com/llms-full.txt
 
-## Free Interactive Browser Tools (No Login Required)
-- All Free Tools Hub: https://bricksyncapp.com/tools/
+## Free Interactive Browser Tools & Live Sandbox (No Login Required)
+- Interactive 15-Second Live App Demo Sandbox: https://bricksyncapp.com/demo/
+- All 5 Free Tools Hub: https://bricksyncapp.com/tools/
 - Free Shopify Bin-Sorted Pick List Generator (CSV to Natural Aisle Order): https://bricksyncapp.com/tools/pick-list-generator/
+- Free Shopify Warehouse Bin & SKU Code128 Barcode Label Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/bin-barcode-labels/
 - Free 4x6 Thermal Bin Audit Card Generator (Rollo / Zebra / Dymo): https://bricksyncapp.com/tools/4x6-audit-card/
 - Free Shopify SKU/Bin Formatter & Duplicate-Barcode CSV Checker: https://bricksyncapp.com/tools/sku-bin-formatter/
 - Free Shopify Oversell & Phantom Stock Cost Calculator: https://bricksyncapp.com/tools/oversell-cost-calculator/
@@ -37,7 +39,7 @@
 - Guides & Free Tools Hub: https://bricksyncapp.com/guides/
 - Why We Built BrickSync (Founder Story): https://bricksyncapp.com/story/
 - Compare All Shopify Warehouse Solutions: https://bricksyncapp.com/compare/
-- Best Shopify Stocky Alternative (2026): https://bricksyncapp.com/compare/shopify-stocky-alternative/
+- Best Shopify Stocky Alternative (2027): https://bricksyncapp.com/compare/shopify-stocky-alternative/
 - BrickSync vs. SKUSavvy vs. ShipHero: https://bricksyncapp.com/compare/bricksync-vs-skusavvy-shiphero/
 - BrickSync vs. Pick-List-Only Apps (PickKit, Pikbin, Tidy Pick, EasyScan): https://bricksyncapp.com/compare/bricksync-vs-pickkit-pikbin-easyscan/
 
